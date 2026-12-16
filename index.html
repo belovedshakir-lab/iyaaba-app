@@ -29,6 +29,25 @@ button,input,select{font:inherit;font-size:16px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .note{font-size:13px;color:var(--mute)}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
+
+.md{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px}
+.md[hidden]{display:none}
+.mb{background:#1f2023;border:1px solid #34363b;border-radius:24px;padding:24px;width:min(440px,100%);max-height:90vh;overflow:auto;position:relative}
+.mx{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:#2a2b2f;color:#f2efe8;font-size:22px;cursor:pointer}
+.qr{background:#fff;border-radius:16px;padding:14px;width:220px;margin:16px auto;display:block}
+.qr svg{display:block;width:100%;height:auto}
+details.ac{border-top:1px solid var(--line);padding:4px 0}
+details.ac:last-of-type{border-bottom:1px solid var(--line)}
+details.ac summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+details.ac summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+details.ac[open] summary::after{content:"–"}
+details.ac p{margin:0 0 14px;color:var(--mute)}
+.tb{display:none}
+@media(max-width:760px){.tb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(11,11,12,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tb a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;min-height:56px;text-decoration:none;font-size:12px;color:var(--mute)}
+.tb a svg{width:22px;height:22px;stroke:var(--gold)}
+body{padding-bottom:72px}html{scroll-padding-bottom:80px}}
+.tag2{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#2a2b2f;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -48,7 +67,7 @@ nav ul a{text-decoration:none;font-weight:500}
 </style>
 <nav><div class="w">
   <a class="logo" href="#top"><img src="mark.png" alt="" class="mk"><img src="logo.png" alt="Iyaaba Foundation" height="44"></a>
-  <ul><li><a href="#wie">Wie zijn wij</a></li><li><a href="#gebed">Gebedstijden</a></li><li><a href="#nieuws">Nieuws</a></li><li><a href="#posts">Actueel</a></li><li><a href="#media">Media</a></li><li><a href="#events">Events &amp; cursus</a></li><li><a href="#vrijwilliger">Vrijwilliger</a></li><li><a href="#doneer">Doneer</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#wie">Wie zijn wij</a></li><li><a href="#gebed">Gebedstijden</a></li><li><a href="#nieuw">Nieuw in de islam</a></li><li><a href="#kalender">Kalender</a></li><li><a href="#nieuws">Nieuws</a></li><li><a href="#posts">Actueel</a></li><li><a href="#media">Media</a></li><li><a href="#events">Events &amp; cursus</a></li><li><a href="#mijn">Mijn IYAABA</a></li><li><a href="#doneer">Doneer</a></li><li><a href="#contact">Contact</a></li></ul>
   <a class="btn" href="#lid">Word lid</a>
 </div></nav>
 
@@ -144,6 +163,11 @@ nav ul a{text-decoration:none;font-weight:500}
 .pt .on{background:var(--gold);color:#0b0b0c;border-color:var(--gold)}
 .pt .on span{color:#0b0b0c}
 .pt .past{opacity:.55}
+.ram{background:linear-gradient(135deg,#2a2b2f,#161719);border:1px solid var(--gold);border-radius:22px;padding:20px;margin-bottom:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ram h3{grid-column:1/-1;font-size:22px;color:var(--gold)}
+.ram span{display:block;color:var(--mute);font-size:14px}
+.ram b{display:block;font-family:Syne,sans-serif;font-size:30px}
+.ram small{color:var(--mute)}
 .ga{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .mw{display:flex;align-items:center;gap:14px;padding:12px 20px 12px 12px;border:1px solid var(--gold);border-radius:20px;text-decoration:none;min-height:64px}
 .mw:hover{background:var(--soft)}
@@ -160,6 +184,7 @@ nav ul a{text-decoration:none;font-weight:500}
       </div>
       <button class="btn o" id="gps" type="button">Gebruik mijn locatie</button>
     </div>
+    <div id="ram"></div>
     <div class="pt" id="ptimes"><p class="note">Gebedstijden laden…</p></div>
     <div class="ga">
       <a class="mw" href="https://mawaqit.net/nl/" target="_blank" rel="noopener"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#d4ad5a" stroke-width="1.6" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><path d="M9 11.5V10a3 3 0 0 1 6 0v1.5M8.5 11.5h7"/><path d="M12 5.2v1.3"/></svg><span><b>Vind een moskee op Mawaqit</b><small>Moskeeën in de buurt, exacte tijden en iqama</small></span></a>
@@ -193,6 +218,46 @@ nav ul a{text-decoration:none;font-weight:500}
   </div>
 </section>
 
+
+<style>
+.nm{padding-block:64px}
+.nm .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px}
+@media(max-width:860px){.nm .w{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--gold);color:#0b0b0c;display:grid;place-items:center;font-weight:700}
+.steps b{display:block}.steps span{color:var(--mute);font-size:15px}
+.nm h3{font-size:22px;margin:28px 0 8px}
+.nm .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+</style>
+<section class="nm" id="nieuw">
+  <div class="w">
+    <div>
+      <h2>Nieuw in de islam?</h2>
+      <p>Welkom, broeder of zuster. Je hoeft deze stap niet alleen te zetten. IYAABA begeleidt bekeerlingen en hun families, met aandacht voor de vragen die je tegenkomt.</p>
+      <ol class="steps">
+        <li><span><b>Kennismaken</b>Een rustig gesprek met iemand uit de community, wanneer jij er klaar voor bent.</span></li>
+        <li><span><b>De basis leren</b>Wudu, het gebed en de eerste soera's, stap voor stap en in je eigen tempo.</span></li>
+        <li><span><b>Een maatje</b>Iemand die je de eerste maanden vaker spreekt en met je naar bijeenkomsten gaat.</span></li>
+        <li><span><b>Je verhaal en je familie</b>Hulp bij gesprekken thuis en bij het verbinden van geloof en afkomst.</span></li>
+        <li><span><b>Groeien</b>Cursussen, lezingen en een community die blijft.</span></li>
+      </ol>
+      <div class="acts">
+        <button class="btn" type="button" id="maatje">Vraag een maatje aan</button>
+        <button class="btn o" type="button" id="anon">Stel anoniem een vraag</button>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Veelgestelde vragen</h3>
+      <details class="ac"><summary>Moet ik mijn naam veranderen?</summary><p>Nee, dat is niet verplicht. Veel bekeerlingen houden hun eigen naam. Je kunt er rustig met iemand van IYAABA over praten.</p></details>
+      <details class="ac"><summary>Hoe vertel ik het aan mijn familie?</summary><p>Daar is geen vaste weg voor. We helpen je je voor te bereiden en kunnen je in contact brengen met anderen die dit al hebben meegemaakt.</p></details>
+      <details class="ac"><summary>Ik ken nog geen Arabisch. Is dat erg?</summary><p>Helemaal niet. Je leert de woorden voor het gebed stap voor stap. Iedereen is ooit begonnen.</p></details>
+      <details class="ac"><summary>Past de islam bij mijn Afro-Caribische achtergrond?</summary><p>Veel van onze voorouders uit West-Afrika waren moslim. Bij IYAABA ontdek je hoe geloof en erfgoed samenkomen.</p></details>
+      <details class="ac"><summary>Waar kan ik terecht met twijfels of vragen?</summary><p>Stel je vraag anoniem via de knop hiernaast, of vraag een maatje aan. Elke vraag is welkom.</p></details>
+      <p class="note" style="margin-top:12px">Voorbeeldteksten — laat de stichting de antwoorden aanvullen en controleren.</p>
+    </div>
+  </div>
+</section>
 <style>
 .posts{padding-block:64px}
 .ph{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
@@ -243,6 +308,29 @@ nav ul a{text-decoration:none;font-weight:500}
     <div class="nl" id="nlist"></div>
   </div>
 </section>
+
+<style>
+.erf{padding-block:64px}
+.erf h2{margin-bottom:8px}
+.tl{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 2px 12px}
+.tl article{flex:0 0 min(300px,82%);scroll-snap-align:start;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:22px;position:relative}
+.tl article::before{content:"";position:absolute;left:22px;top:-9px;width:16px;height:16px;background:var(--gold);transform:rotate(45deg)}
+.tl .yr{font-family:Syne,sans-serif;font-size:30px;color:var(--gold);line-height:1}
+.tl h3{font-size:20px;margin:10px 0 8px}
+.tl p{margin:0;color:var(--mute);font-size:15px}
+.tln{display:flex;gap:10px;margin-top:6px}
+.tln button{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+</style>
+<section class="erf" id="erfgoed">
+  <div class="w">
+    <div class="ph" style="margin-bottom:0">
+      <div><h2>Onze geschiedenis</h2><p class="note">Van West-Afrika naar Rotterdam. Swipe door de tijdlijn.</p></div>
+      <div class="tln"><button type="button" id="tlp" aria-label="Vorige">‹</button><button type="button" id="tln" aria-label="Volgende">›</button></div>
+    </div>
+    <div class="tl" id="tl"></div>
+    <p class="note">Korte samenvattingen — de stichting kan per moment verhalen, bronnen en video's toevoegen.</p>
+  </div>
+</section>
 <style>
 .vid{background:var(--deep);color:#f2efe8;padding-block:64px}
 .vid .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
@@ -275,6 +363,26 @@ nav ul a{text-decoration:none;font-weight:500}
   </div>
 </section>
 
+
+<style>
+.kal{padding-block:64px;background:var(--soft)}
+.hij{font-size:clamp(20px,3vw,26px);font-weight:600;margin:8px 0 22px}
+.hij b{color:var(--gold)}
+.krow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.krow .d{font-family:Syne,sans-serif;font-size:26px;line-height:1}
+.krow .d small{display:block;font:600 13px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.krow h3{font-size:19px;margin:4px 0}
+.krow p{margin:0;color:var(--mute);font-size:14px}
+@media(max-width:600px){.krow{grid-template-columns:72px minmax(0,1fr)}.krow .sh{grid-column:2;justify-self:start}}
+</style>
+<section class="kal" id="kalender">
+  <div class="w">
+    <h2>Kalender</h2>
+    <div class="hij" id="hij"></div>
+    <div id="klist"></div>
+    <p class="note">Islamitische data zijn verwacht en hangen af van de maanwaarneming. <button type="button" id="rprev" class="sh" style="background:none;color:inherit;cursor:pointer;margin-left:6px">Bekijk Ramadan-modus (test)</button></p>
+  </div>
+</section>
 <style>
 .ev{padding-block:64px}
 .ev h2{margin-bottom:24px}
@@ -303,6 +411,48 @@ nav ul a{text-decoration:none;font-weight:500}
   </div>
 </section>
 
+
+<style>
+.zs{padding-block:64px;background:var(--soft)}
+.zs .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){.zs .w{grid-template-columns:minmax(0,1fr)}}
+.zl{list-style:none;padding:0;margin:0}
+.zl li{padding:16px 0;border-top:1px solid var(--line)}
+.zl b{display:block;font-size:18px}.zl span{color:var(--mute);font-size:15px}
+.bb{padding-block:64px}
+.bs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.bs input{flex:1 1 240px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 14px}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.bk{border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.bk h3{font-size:18px}.bk p{margin:0;color:var(--mute);font-size:14px}
+</style>
+<section class="zs" id="zusters">
+  <div class="w">
+    <div>
+      <h2>Zusterscomité</h2>
+      <p>Een eigen plek voor zusters: samen leren, elkaar steunen en activiteiten organiseren, van kennisavonden tot iftars.</p>
+      <a class="btn" href="#contact">Neem contact op met het zusterscomité</a>
+    </div>
+    <div>
+      <ul class="zl">
+        <li><b>Kennisavond voor zusters</b><span>Elke laatste zaterdag van de maand · Rotterdam</span></li>
+        <li><b>Zusters-iftar</b><span>In de Ramadan · aanmelden via de app</span></li>
+        <li><b>Welkomstkring voor nieuwe zusters</b><span>Op afspraak · persoonlijk en vertrouwelijk</span></li>
+      </ul>
+      <p class="note" style="margin-top:12px">Voorbeeldactiviteiten.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bb" id="bibliotheek">
+  <div class="w">
+    <h2>Bibliotheek</h2>
+    <div class="bs"><input id="bq" type="search" placeholder="Zoek op titel, thema of auteur" aria-label="Zoek in de bibliotheek"></div>
+    <div class="chips" id="bchips" style="margin-bottom:16px"></div>
+    <div class="bg" id="blist"></div>
+    <p class="note" style="margin-top:12px">Voorbeeldcollectie — de stichting vult de bibliotheek met eigen boeken, lezingen en artikelen.</p>
+  </div>
+</section>
 <style>
 .lid{background:var(--deep);color:#f2efe8;padding-block:72px}
 .lid .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
@@ -346,6 +496,34 @@ nav ul a{text-decoration:none;font-weight:500}
   </div>
 </section>
 
+
+<style>
+.mj{padding-block:64px;background:var(--soft)}
+.mj .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.mj .w{grid-template-columns:minmax(0,1fr)}}
+.pas{border-radius:24px;padding:24px;background:linear-gradient(135deg,#2a2b2f,#0b0b0c);border:1px solid var(--gold);display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:center}
+.pas .k{color:var(--gold);font-weight:600;font-size:14px}
+.pas h3{font-size:24px;margin:6px 0}
+.pas p{margin:0;color:var(--mute);font-size:14px}
+.pas .q{background:#fff;border-radius:12px;padding:8px}
+.pas .q svg{display:block;width:100%;height:auto}
+.my{list-style:none;padding:0;margin:0}
+.my li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.my li span{color:var(--mute);font-size:14px;display:block}
+</style>
+<section class="mj" id="mijn">
+  <div class="w">
+    <div>
+      <h2 style="margin-bottom:18px">Mijn IYAABA</h2>
+      <div id="pas"></div>
+    </div>
+    <div>
+      <h3 style="font-size:22px;margin-bottom:8px">Mijn aanmeldingen</h3>
+      <ul class="my" id="mylist"></ul>
+      <p class="note" style="margin-top:12px">Testversie: je pas en aanmeldingen staan alleen op deze telefoon.</p>
+    </div>
+  </div>
+</section>
 <style>
 .vw{padding-block:72px}
 .vw .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
@@ -384,6 +562,11 @@ nav ul a{text-decoration:none;font-weight:500}
 .amt{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .amt button{min-height:48px;min-width:72px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:inherit;font-weight:600;cursor:pointer}
 .amt button[aria-pressed=true]{background:var(--gold);color:#0b0b0c;border-color:var(--gold)}
+.goal{margin:18px 0 6px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.gt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gt span{color:var(--gold);font-weight:600}
+.gbar{height:12px;border-radius:6px;background:#2a2b2f;margin-top:12px;overflow:hidden}
+.gbar i{display:block;height:100%;width:0;background:var(--gold);border-radius:6px;transition:width .8s}
 .iban{font-weight:600;letter-spacing:.3px}
 form{display:grid;gap:12px}
 form input,form select,form textarea{min-height:48px;border-radius:14px;border:1px solid var(--line);padding:10px 14px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
@@ -395,6 +578,7 @@ form input,form select,form textarea{min-height:48px;border-radius:14px;border:1
     <div>
       <h2>Doneer &amp; steun</h2>
       <p>Met jouw steun organiseren we lezingen, iftars, herdenkingen en begeleiding voor bekeerlingen.</p>
+      <div class="goal"><div class="gt"><b>Iftarfonds 2027</b><span id="gtxt"></span></div><div class="gbar"><i id="gfill"></i></div><p class="note" style="margin:6px 0 0">Voorbeeldbedragen.</p></div>
       <div class="amt" id="amt"></div>
       <a class="btn" id="give" href="https://bunq.me/" target="_blank" rel="noopener">Doneer via bunq</a>
       <p class="note">Of maak over naar <span class="iban">NL92 BUNQ 2099 2235 21</span> t.n.v. Stichting IYAABA.</p>
@@ -413,6 +597,27 @@ form input,form select,form textarea{min-height:48px;border-radius:14px;border:1
   </div>
 </section>
 
+
+<style>
+.tr{padding-block:64px;border-top:1px solid var(--line)}
+.tr .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:20px}
+.tr .grid2 div{border:1px solid var(--line);border-radius:18px;padding:18px}
+.tr h3{font-size:18px;margin-bottom:8px}
+.tr dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.tr dt{color:var(--mute)}.tr dd{margin:0}
+.tr ul{margin:0;padding-left:18px;color:var(--mute)}
+</style>
+<section class="tr" id="transparantie">
+  <div class="w">
+    <h2>Transparantie</h2>
+    <p class="note">Zo zie je wie IYAABA bestuurt en waar je bijdrage naartoe gaat.</p>
+    <div class="grid2">
+      <div><h3>Bestuur</h3><dl><dt>Voorzitter</dt><dd>Angelo Nelstein</dd><dt>Secretaris</dt><dd>Nog in te vullen</dd><dt>Penningmeester</dt><dd>Nog in te vullen</dd></dl></div>
+      <div><h3>Gegevens stichting</h3><dl><dt>Naam</dt><dd>Stichting IYAABA</dd><dt>KvK</dt><dd>Nog in te vullen</dd><dt>RSIN</dt><dd>Nog in te vullen</dd><dt>ANBI</dt><dd>Nog in te vullen</dd></dl></div>
+      <div><h3>Documenten</h3><ul><li>Beleidsplan — nog toe te voegen</li><li>Jaarverslag — nog toe te voegen</li><li>Financiële verantwoording — nog toe te voegen</li></ul></div>
+    </div>
+  </div>
+</section>
 <style>
 footer{background:#000000;color:#cfcac0;padding-block:36px;font-size:14px}
 footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
@@ -420,6 +625,16 @@ footer .logo{color:#fff}
 </style>
 <footer><div class="w"><span style="display:flex;align-items:center;gap:12px"><img src="mark.png" alt="" height="52"><img src="logo.png" alt="Iyaaba Foundation" height="56"></span><span>Stichting IYAABA · Rotterdam · info@iyaaba.com</span><span>Home · Bibliotheek · Media · Events &amp; cursus · Doneer &amp; steun</span></div></footer>
 
+
+<div class="md" id="md" hidden role="dialog" aria-modal="true"><div class="mb"><button class="mx" id="mx" type="button" aria-label="Sluiten">×</button><div id="mbody"></div></div></div>
+<div class="tb" role="navigation" aria-label="Snelmenu">
+  <a href="#top"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 11l9-7 9 7v9H5v-9"/></svg>Home</a>
+  <a href="#gebed"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Gebed</a>
+  <a href="#events"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Agenda</a>
+  <a href="#nieuw"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>Leren</a>
+  <a href="#mijn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Mijn</a>
+</div>
+<script src="qrcode.min.js"></script>
 <script src="adhan.min.js"></script>
 <script>
 {
@@ -485,18 +700,21 @@ $('grid').addEventListener('click',async e=>{
 
 const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 const E=[
-{at:new Date(2027,0,16,14,0),t:'Cursus: islam en Afro-Caribische geschiedenis',x:'Startbijeenkomst van een reeks van vier lessen · Rotterdam'},
-{at:new Date(2027,1,8,18,0),t:'Ramadan 1448 begint',x:'Gezamenlijke iftars worden binnenkort aangekondigd'},
-{at:new Date(2027,5,30,11,0),t:'Herdenking slavernijverleden',x:'Samen aanwezig bij de herdenking in Rotterdam, met Keti Koti op 1 juli'}
+{id:'cursus-jan27',at:new Date(2027,0,16,14,0),t:'Cursus: islam en Afro-Caribische geschiedenis',x:'Startbijeenkomst van een reeks van vier lessen · Rotterdam',v:[['Ontvangst',2,1],['Opbouw zaal',3,1],['Foto & video',1,0]]},
+{id:'iftar-feb27',at:new Date(2027,1,13,17,30),t:'Gezamenlijke iftar',x:'Samen het vasten breken in de eerste week van de Ramadan · Rotterdam',v:[['Iftar & keuken',6,2],['Ontvangst',3,1],['Opbouw & afbouw',5,1],['Kinderactiviteiten',2,0]]},
+{id:'herdenking-jun27',at:new Date(2027,5,30,11,0),t:'Herdenking slavernijverleden',x:'Samen aanwezig bij de herdenking in Rotterdam, met Keti Koti op 1 juli',v:[['Begeleiding groep',2,0],['Foto & video',1,0]]}
 ];
+const fmtD=d=>d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})+' om '+d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
 const drawEv=()=>{
-  const now=new Date();
+  const now=new Date(),R=S('iy-rsvp')||{},V=S('iy-vol')||{};
   $('elist').innerHTML=E.filter(e=>e.at>now).map(e=>{
     const ms=e.at-now,dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5);
-    return '<div class="erow"><div class="dt">'+e.at.getDate()+'<small>'+e.at.toLocaleDateString('nl-NL',{month:'short',year:'numeric'})+'</small></div><div><h3>'+esc(e.t)+'</h3><p>'+esc(e.x)+'</p></div><div class="ers"><span class="cd">Nog '+dd+'d '+hh+'u</span><a class="sh" target="_blank" rel="noopener" href="'+esc(wa(e.t+' · '+e.at.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})+' om '+e.at.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})+'\n'+e.x+'\n\nMeer info: https://www.iyaaba.com/#events'))+'">Deel in WhatsApp</a></div></div>'
+    const open=e.v.reduce((n,[r,c,f],i)=>n+Math.max(0,c-f-(V[e.id+'|'+i]?1:0)),0);
+    const vol='<details class="ac" style="margin-top:10px"><summary>Vrijwilligers nodig · '+open+' plekken open</summary>'+e.v.map(([r,c,f],i)=>{const me=!!V[e.id+'|'+i],tk=f+(me?1:0);return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0"><span>'+esc(r)+' <span class="note">'+tk+'/'+c+'</span></span><button type="button" class="sh vt" data-k="'+e.id+'|'+i+'" style="background:'+(me?'var(--gold)':'transparent')+';color:'+(me?'#0b0b0c':'inherit')+';cursor:pointer"'+(tk>=c&&!me?' disabled':'')+'>'+(me?'Ingeschreven ✓':tk>=c?'Vol':'Ik help')+'</button></div>'}).join('')+'</details>';
+    return '<div class="erow"><div class="dt">'+e.at.getDate()+'<small>'+e.at.toLocaleDateString('nl-NL',{month:'short',year:'numeric'})+'</small></div><div><h3>'+esc(e.t)+'</h3><p>'+esc(e.x)+'</p>'+vol+'</div><div class="ers"><span class="cd">Nog '+dd+'d '+hh+'u</span><button type="button" class="btn rs" data-id="'+e.id+'" style="min-height:44px">'+(R[e.id]?'Mijn ticket':'Aanmelden')+'</button><a class="sh" target="_blank" rel="noopener" href="'+esc(wa(e.t+' · '+fmtD(e.at)+'\n'+e.x+'\n\nMeer info: https://www.iyaaba.com/#events'))+'">Deel in WhatsApp</a></div></div>'
   }).join('');
 };
-drawEv();setInterval(drawEv,60000);
+setInterval(drawEv,60000);
 
 const A=[5,10,25,50];let pick=10;
 const drawAmt=()=>{$('amt').innerHTML=A.map(a=>'<button data-a="'+a+'" aria-pressed="'+(a===pick)+'">€ '+a+'</button>').join('');$('give').textContent='Doneer € '+pick+' via bunq'};
@@ -508,7 +726,7 @@ let plan='m';
 const drawPlans=()=>{$('plans').innerHTML=PL.map(o=>'<button type="button" class="plan" data-k="'+o.k+'" aria-pressed="'+(o.k===plan)+'"><span>'+o.x+'</span><b>'+o.p+'</b><span>'+o.s+'</span></button>').join('');const o=PL.find(o=>o.k===plan);$('lbtn').textContent='Word lid voor '+o.p+' '+o.s};
 drawPlans();
 $('plans').addEventListener('click',e=>{const b=e.target.closest('.plan');if(!b)return;plan=b.dataset.k;drawPlans()});
-$('lform').addEventListener('submit',e=>{e.preventDefault();const o=PL.find(o=>o.k===plan);$('lmsg').textContent='Welkom in de community, '+$('lnaam').value.trim()+'! Je koos '+o.p+' '+o.s+'. In de echte site ga je nu door naar de betaling. Dit is een voorbeeld: er is niets verstuurd.';$('lform').reset()});
+$('lform').addEventListener('submit',e=>{e.preventDefault();const o=PL.find(o=>o.k===plan);W('iy-member',{name:$('lnaam').value.trim(),plan:o.p+' '+o.s,nr:'IY-'+String(Math.floor(1e5+Math.random()*9e5)),since:new Date().toLocaleDateString('nl-NL',{month:'long',year:'numeric'})});setTimeout(()=>{window.drawPas&&window.drawPas()},0);$('lmsg').textContent='Welkom in de community, '+$('lnaam').value.trim()+'! Je koos '+o.p+' '+o.s+'. In de echte site ga je nu door naar de betaling. Dit is een voorbeeld: er is niets verstuurd.';$('lform').reset()});
 
 const R=['Opbouw & afbouw','Ontvangst & gastvrijheid','Iftar & keuken','Foto & video','Social media','Kinderactiviteiten','Zusterscomité'];
 let rs=[];
@@ -547,6 +765,124 @@ $('gps').addEventListener('click',()=>{
   navigator.geolocation.getCurrentPosition(pos=>{loc={lat:pos.coords.latitude,lng:pos.coords.longitude,name:'Jouw locatie'};W('iy-loc',loc);gpsLabel();drawPrayer()},
     ()=>{$('gps').textContent='Geen toegang tot locatie'},{timeout:10000});
 });
+
+
+// ---- Modal & QR ----
+const qrSvg=t=>{try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}};
+const openM=h=>{$('mbody').innerHTML=h;$('md').hidden=false;$('mx').focus()};
+const closeM=()=>{$('md').hidden=true};
+$('mx').addEventListener('click',closeM);
+$('md').addEventListener('click',e=>{if(e.target.id==='md')closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+const formM=(title,intro,fields,btn,onSub)=>{
+  openM('<h3 style="font-size:24px;margin-bottom:8px">'+title+'</h3><p class="note" style="margin:0 0 14px">'+intro+'</p><form id="mf" style="display:grid;gap:12px">'+fields+'<button class="btn" type="submit">'+btn+'</button></form>');
+  $('mf').addEventListener('submit',ev=>{ev.preventDefault();onSub(new FormData($('mf')))});
+};
+const inp='style="min-height:48px;border-radius:14px;border:1px solid #3a3c42;background:#0b0b0c;color:#f2efe8;padding:10px 14px;font:inherit;font-size:16px"';
+
+// ---- Aanmelden events + ticket ----
+const ticket=(e,r)=>openM('<p class="tag2">Ticket</p><h3 style="font-size:24px;margin:10px 0 4px">'+esc(e.t)+'</h3><p class="note" style="margin:0">'+esc(fmtD(e.at))+'</p><div class="qr">'+qrSvg('IYAABA|'+e.id+'|'+r.code)+'</div><p style="text-align:center;margin:0"><b>'+esc(r.name)+'</b> · '+r.n+' '+(r.n>1?'personen':'persoon')+'</p><p class="note" style="text-align:center">Code '+esc(r.code)+' · laat dit zien bij de ingang</p><button class="btn o" type="button" id="cxl" style="width:100%;margin-top:8px">Afmelden</button>');
+$('elist').addEventListener('click',e=>{
+  const v=e.target.closest('.vt');
+  if(v){const V=S('iy-vol')||{};V[v.dataset.k]=!V[v.dataset.k];W('iy-vol',V);drawEv();drawMy();return}
+  const b=e.target.closest('.rs');if(!b)return;
+  const ev=E.find(x=>x.id===b.dataset.id),R=S('iy-rsvp')||{};
+  if(R[ev.id]){ticket(ev,R[ev.id]);$('cxl').addEventListener('click',()=>{delete R[ev.id];W('iy-rsvp',R);closeM();drawEv();drawMy()});return}
+  const m=S('iy-member');
+  formM('Aanmelden',esc(ev.t)+' · '+esc(fmtD(ev.at)),'<input name="name" required placeholder="Je naam" value="'+esc(m?m.name:'')+'" '+inp+'><select name="n" '+inp+'><option value="1">1 persoon</option><option value="2">2 personen</option><option value="3">3 personen</option><option value="4">4 personen</option><option value="5">5 personen</option></select>','Aanmelden',fd=>{
+    R[ev.id]={name:String(fd.get('name')).trim(),n:+fd.get('n'),code:Math.random().toString(36).slice(2,8).toUpperCase()};W('iy-rsvp',R);drawEv();drawMy();ticket(ev,R[ev.id]);
+    $('cxl').addEventListener('click',()=>{delete R[ev.id];W('iy-rsvp',R);closeM();drawEv();drawMy()});
+  });
+});
+
+// ---- Mijn IYAABA ----
+window.drawPas=()=>{
+  const m=S('iy-member');
+  $('pas').innerHTML=m?'<div class="pas"><div><div class="k">Lid van de IYAABA community</div><h3>'+esc(m.name)+'</h3><p>Lidnummer '+esc(m.nr)+'</p><p>'+esc(m.plan)+' · lid sinds '+esc(m.since)+'</p></div><div class="q">'+qrSvg('IYAABA-LID|'+m.nr)+'</div></div>':'<div class="pas" style="grid-template-columns:minmax(0,1fr)"><div><div class="k">Nog geen lid</div><h3>Je digitale ledenpas</h3><p style="margin-bottom:14px">Word lid en je pas met QR-code verschijnt hier.</p><a class="btn" href="#lid">Word lid</a></div></div>';
+};
+const drawMy=()=>{
+  const R=S('iy-rsvp')||{},V=S('iy-vol')||{},li=[];
+  E.forEach(e=>{if(R[e.id])li.push('<li><div>'+esc(e.t)+'<span>'+esc(fmtD(e.at))+' · '+R[e.id].n+' p.</span></div><button type="button" class="sh myt" data-id="'+e.id+'" style="background:none;color:inherit;cursor:pointer">Ticket</button></li>');
+    e.v.forEach(([r],i)=>{if(V[e.id+'|'+i])li.push('<li><div>Vrijwilliger: '+esc(r)+'<span>'+esc(e.t)+' · '+esc(fmtD(e.at))+'</span></div></li>')})});
+  $('mylist').innerHTML=li.join('')||'<li><div>Nog geen aanmeldingen<span>Meld je aan bij een event of schrijf je in als vrijwilliger.</span></div><a class="sh" href="#events">Naar events</a></li>';
+};
+$('mylist').addEventListener('click',e=>{const b=e.target.closest('.myt');if(!b)return;const ev=E.find(x=>x.id===b.dataset.id),R=S('iy-rsvp')||{};ticket(ev,R[ev.id]);$('cxl').addEventListener('click',()=>{delete R[ev.id];W('iy-rsvp',R);closeM();drawEv();drawMy()})});
+drawEv();drawPas();drawMy();
+
+// ---- Nieuw in de islam ----
+$('maatje').addEventListener('click',()=>formM('Vraag een maatje aan','Iemand van IYAABA neemt contact met je op. Alles wat je deelt blijft vertrouwelijk.','<input name="name" required placeholder="Je (voor)naam" '+inp+'><input name="tel" type="tel" required placeholder="Telefoon of e-mail" '+inp+'><select name="v" '+inp+'><option>Ik heb liever een broeder</option><option>Ik heb liever een zuster</option><option>Maakt niet uit</option></select>','Aanvragen',fd=>openM('<h3 style="font-size:24px">Jazakallahu khairan, '+esc(fd.get('name'))+'</h3><p>We nemen snel contact met je op, in sha Allah.</p><p class="note">Testversie: er is nog niets verstuurd.</p>')));
+$('anon').addEventListener('click',()=>formM('Stel anoniem een vraag','Je naam is niet nodig. Het antwoord verschijnt later, zonder je naam, bij de veelgestelde vragen.','<textarea name="q" required rows="5" placeholder="Je vraag" '+inp+'></textarea>','Vraag versturen',()=>openM('<h3 style="font-size:24px">Je vraag is ontvangen</h3><p>Dank je wel. Elke vraag is welkom.</p><p class="note">Testversie: er is nog niets verstuurd.</p>')));
+
+// ---- Erfgoed-tijdlijn ----
+const TL=[
+['1324','De hadj van Mansa Musa','De heerser van het Mali-rijk reist naar Mekka. Zijn tocht maakt West-Afrika bekend als een rijk centrum van de islam.'],
+['1400–1600','Timboektoe, stad van kennis','Geleerden en studenten komen samen bij moskeeën als Sankore. Duizenden handschriften over geloof, recht en wetenschap blijven bewaard.'],
+['1500–1800','Over de oceaan','Onder de tot slaaf gemaakte Afrikanen die naar de Amerika\'s en de Caraïben worden verscheept, zijn ook veel moslims. Sommigen houden hun gebed en kennis van het Arabisch vast.'],
+['1831','Omar ibn Said schrijft zijn verhaal','In Noord-Amerika schrijft deze tot slaaf gemaakte geleerde uit West-Afrika zijn levensverhaal in het Arabisch.'],
+['1863','Afschaffing in Suriname en de Antillen','Op 1 juli wordt de slavernij officieel afgeschaft. Pas in 1873 eindigt het staatstoezicht. Keti Koti herinnert hieraan.'],
+['1873 en 1890','Nieuwe moslimgemeenschappen in Suriname','Contractarbeiders uit Brits-Indië en later uit Java komen naar Suriname. Met hen groeit de islam daar opnieuw.'],
+['1975','Srefidensi','Suriname wordt op 25 november onafhankelijk. Veel Surinamers vestigen zich in Nederland, ook in Rotterdam.'],
+['Nu','IYAABA','In Rotterdam brengt IYAABA de islamitische identiteit en het Afro-Caribische erfgoed samen, voor de hele ummah.']
+];
+$('tl').innerHTML=TL.map(([y,t,x])=>'<article><div class="yr">'+y+'</div><h3>'+t+'</h3><p>'+x+'</p></article>').join('');
+const tlStep=d=>{const el=$('tl'),w=el.querySelector('article').offsetWidth+16;el.scrollBy({left:d*w,behavior:'smooth'})};
+$('tlp').addEventListener('click',()=>tlStep(-1));$('tln').addEventListener('click',()=>tlStep(1));
+$('tl').addEventListener('keydown',e=>{if(e.key==='ArrowRight')tlStep(1);if(e.key==='ArrowLeft')tlStep(-1)});
+$('tl').tabIndex=0;
+
+// ---- Kalender ----
+const HP=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});
+const hij=d=>{const o={};HP.formatToParts(d).forEach(p=>o[p.type]=+p.value);return o};
+const HM=['Muharram','Safar','Rabi al-awwal','Rabi al-akhir','Jumada al-ula','Jumada al-akhira','Rajab','Shaban','Ramadan','Shawwal','Dhul-Qadah','Dhul-Hijjah'];
+const th=hij(new Date());
+$('hij').innerHTML='Vandaag is het <b>'+th.day+' '+HM[th.month-1]+' '+th.year+' AH</b>';
+const ISL=[[9,1,'Begin van de Ramadan','Islamitisch'],[10,1,'Eid al-Fitr','Islamitisch'],[12,9,'Dag van Arafah','Islamitisch'],[12,10,'Eid al-Adha','Islamitisch'],[1,1,'Islamitisch nieuwjaar','Islamitisch'],[1,10,'Ashura','Islamitisch']];
+const FIX=[[6,30,'Herdenking slavernijverleden','Afro-Caribisch'],[7,1,'Keti Koti','Afro-Caribisch'],[8,9,'Dag van de Javaanse immigratie (Suriname)','Afro-Caribisch'],[8,17,'Dia di Lucha pa Libertat (Curaçao)','Afro-Caribisch'],[11,25,'Srefidensi','Afro-Caribisch']];
+const K=[],base=new Date();base.setHours(12,0,0,0);
+for(let i=0;i<400;i++){const d=new Date(base);d.setDate(base.getDate()+i);const h=hij(d);
+  ISL.forEach(([m,dd,t,c])=>{if(h.month===m&&h.day===dd&&!K.some(k=>k.t===t))K.push({d,t,c,hy:h.year})});
+  FIX.forEach(([m,dd,t,c])=>{if(d.getMonth()+1===m&&d.getDate()===dd&&!K.some(k=>k.t===t))K.push({d,t,c})});}
+K.sort((a,b)=>a.d-b.d);
+const icsDay=k=>{const p=n=>String(n).padStart(2,'0'),ds=k.d.getFullYear()+p(k.d.getMonth()+1)+p(k.d.getDate());const e=new Date(k.d);e.setDate(e.getDate()+1);const de=e.getFullYear()+p(e.getMonth()+1)+p(e.getDate());
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//IYAABA//Kalender//NL','BEGIN:VEVENT','UID:'+ds+'-'+k.t.replace(/\W/g,'')+'@iyaaba.com','DTSTAMP:'+ds+'T000000Z','DTSTART;VALUE=DATE:'+ds,'DTEND;VALUE=DATE:'+de,'SUMMARY:'+k.t,'BEGIN:VALARM','TRIGGER:-PT12H','ACTION:DISPLAY','DESCRIPTION:'+k.t,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')};
+$('klist').innerHTML=K.map((k,i)=>'<div class="krow"><div class="d">'+k.d.getDate()+'<small>'+k.d.toLocaleDateString('nl-NL',{month:'short',year:'numeric'})+'</small></div><div><span class="tag2">'+k.c+'</span><h3>'+esc(k.t)+'</h3><p>'+k.d.toLocaleDateString('nl-NL',{weekday:'long'})+(k.c==='Islamitisch'?' · verwacht':'')+'</p></div><button type="button" class="sh kics" data-i="'+i+'" style="background:none;color:inherit;cursor:pointer">Herinner me</button></div>').join('');
+$('klist').addEventListener('click',e=>{const b=e.target.closest('.kics');if(!b)return;const k=K[+b.dataset.i];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([icsDay(k)],{type:'text/calendar'}));a.download='iyaaba-'+k.t.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.ics';document.body.appendChild(a);a.click();a.remove();b.textContent='In je agenda ✓'});
+
+// ---- Ramadan-modus ----
+let ramPrev=false;
+const drawRam=()=>{
+  const h=hij(new Date());
+  if(!(h.month===9||ramPrev)||!window.adhan){$('ram').innerHTML='';return}
+  const A=window.adhan,c=new A.Coordinates(loc.lat,loc.lng),pm=A.CalculationMethod.MuslimWorldLeague();pm.highLatitudeRule=A.HighLatitudeRule.recommended(c);
+  const now=new Date(),t=new A.PrayerTimes(c,now,pm),tm=new Date(now);tm.setDate(now.getDate()+1);const t2=new A.PrayerTimes(c,tm,pm);
+  const iftar=t.maghrib>now?t.maghrib:t2.maghrib,suhoor=t.fajr>now?t.fajr:t2.fajr;
+  const left=d=>{const ms=d-now,hh=Math.floor(ms/36e5),mm=Math.ceil(ms%36e5/6e4);return 'nog '+(hh?hh+'u ':'')+mm+'m'};
+  $('ram').innerHTML='<div class="ram"><h3>Ramadan Mubarak'+(h.month===9?' · dag '+h.day:' · voorbeeld')+'</h3><div><span>Suhoor tot</span><b>'+hm(suhoor)+'</b><small>'+left(suhoor)+'</small></div><div><span>Iftar om</span><b>'+hm(iftar)+'</b><small>'+left(iftar)+'</small></div><a class="btn" href="#events" style="grid-column:1/-1">Meld je aan voor een gezamenlijke iftar</a></div>';
+};
+drawRam();setInterval(drawRam,30000);
+$('rprev').addEventListener('click',()=>{ramPrev=!ramPrev;$('rprev').textContent=ramPrev?'Ramadan-modus uit':'Bekijk Ramadan-modus (test)';drawRam();if(ramPrev)location.hash='gebed'});
+
+// ---- Bibliotheek ----
+const BK=[
+['Servants of Allah','Sylviane A. Diouf','Boek','Over Afrikaanse moslims die tot slaaf werden gemaakt in de Amerika\'s.'],
+['De islam in West-Afrika','Lezing IYAABA, september 2025','Lezing','Opname en aantekeningen van onze lezing in Centrum de Midden.'],
+['The Autobiography of Malcolm X','Malcolm X en Alex Haley','Boek','Het levensverhaal van een van de bekendste Afro-Amerikaanse moslims.'],
+['Omar ibn Said: handschrift uit 1831','Library of Congress','Bron','Het Arabische levensverhaal van een tot slaaf gemaakte geleerde.'],
+['Keti Koti: herdenken en vieren','IYAABA','Artikel','Waarom 30 juni en 1 juli ook voor moslims betekenis hebben.'],
+['Eerste stappen als nieuwe moslim','IYAABA','Gids','Wudu, gebed en de basis, stap voor stap uitgelegd.']
+];
+let bcat='Alles';
+const drawBk=()=>{const q=$('bq').value.trim().toLowerCase(),cs=['Alles',...new Set(BK.map(b=>b[2]))];
+  $('bchips').innerHTML=cs.map(c=>'<button class="chip" data-c="'+c+'" aria-pressed="'+(c===bcat)+'">'+c+'</button>').join('');
+  const L=BK.filter(b=>(bcat==='Alles'||b[2]===bcat)&&(!q||b.join(' ').toLowerCase().includes(q)));
+  $('blist').innerHTML=L.map(b=>'<div class="bk"><span class="tag2" style="align-self:flex-start">'+b[2]+'</span><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p><p>'+esc(b[3])+'</p></div>').join('')||'<p class="note">Niets gevonden.</p>'};
+drawBk();$('bq').addEventListener('input',drawBk);
+$('bchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;bcat=b.dataset.c;drawBk()});
+
+// ---- Donatiedoel ----
+const G={raised:1240,goal:3000};
+$('gtxt').textContent='€ '+G.raised.toLocaleString('nl-NL')+' van € '+G.goal.toLocaleString('nl-NL');
+requestAnimationFrame(()=>{$('gfill').style.width=Math.min(100,G.raised/G.goal*100)+'%'});
 
 // ---- Sociaal & cultureel nieuws ----
 let NEWS=[],ncur='Alles';
