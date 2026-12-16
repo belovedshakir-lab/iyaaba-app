@@ -64,20 +64,29 @@ nav .w{display:flex;align-items:center;gap:16px;height:64px}
 .logo .mk{height:40px}
 .logo{font-family:Montserrat,sans-serif;font-weight:800;font-size:24px;text-decoration:none;letter-spacing:.5px}
 .logo span{color:var(--gold)}
-nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
-nav ul a{text-decoration:none;font-weight:500;white-space:nowrap}
+nav{position:sticky}
+nav ul{display:none;position:absolute;left:0;right:0;top:100%;list-style:none;margin:0;padding:8px 0 14px;background:#2c2e33;border-bottom:3px solid #1a8fe3;box-shadow:0 18px 40px rgba(0,0,0,.35);max-height:calc(100vh - 70px);overflow-y:auto}
+nav ul.open{display:block}
+nav ul li{max-width:1240px;margin:0 auto;padding:0 20px}
+nav ul a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-weight:600;font-size:17px;border-bottom:1px solid #3b3e45}
+nav ul li:last-child a{border-bottom:0}
 nav .btn{white-space:nowrap;flex:none}
-@media(max-width:1280px){nav ul{display:none}.mode{margin-left:auto}}
+.mode{margin-left:auto}
+.burger{width:44px;height:44px;border-radius:12px;border:1px solid #4a4d54;background:transparent;color:#f2f2f2;cursor:pointer;display:grid;place-items:center;flex:none}
+.burger svg{width:22px;height:22px}
+@media(max-width:420px){nav .w{gap:10px}.logo .mk{display:none}}
 .mode{min-width:44px;height:44px;border-radius:999px;border:1px solid #4a4d54;background:transparent;color:#f2f2f2;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:0 12px;font-weight:600;font-size:14px}
 .mode svg{width:18px;height:18px}
 
 </style>
 <nav><div class="w">
   <a class="logo" href="#top"><img src="mark.png" alt="" class="mk"><img src="logo.png" alt="Iyaaba Foundation" height="44"></a>
-  <ul><li><a href="#wie">Wie zijn wij</a></li><li><a href="#gebed">Gebedstijden</a></li><li><a href="#nieuw">Nieuw in de islam</a></li><li><a href="#kalender">Kalender</a></li><li><a href="#nieuws">Nieuws</a></li><li><a href="#posts">Actueel</a></li><li><a href="#media">Media</a></li><li><a href="#events">Events &amp; cursus</a></li><li><a href="#mijn">Mijn IYAABA</a></li><li><a href="#doneer">Doneer</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul id="menu"><li><a href="#wie">Wie zijn wij</a></li><li><a href="#gebed">Gebedstijden</a></li><li><a href="#nieuw">Nieuw in de islam</a></li><li><a href="#kalender">Kalender</a></li><li><a href="#nieuws">Nieuws</a></li><li><a href="#posts">Actueel</a></li><li><a href="#media">Media</a></li><li><a href="#events">Events &amp; cursus</a></li><li><a href="#mijn">Mijn IYAABA</a></li><li><a href="#doneer">Doneer</a></li><li><a href="#contact">Contact</a></li></ul>
   <button type="button" id="mode" class="mode" aria-label="Dag- of nachtversie"></button>
   <a class="btn" href="#lid">Word lid</a>
+  <button type="button" class="burger" id="burger" aria-label="Menu openen" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></nav>
+<script>{const b=document.getElementById('burger'),m=document.getElementById('menu');const ic=o=>b.innerHTML=o?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';const set=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Menu sluiten':'Menu openen');ic(o)};b.addEventListener('click',e=>{e.stopPropagation();set(!m.classList.contains('open'))});m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('click',e=>{if(!e.target.closest('nav'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}</script>
 
 <style>
 .hero{background:var(--hero);color:var(--bink);position:relative;overflow:hidden}
