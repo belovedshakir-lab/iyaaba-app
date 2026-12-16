@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="IYAABA">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="claude:search" content="Voorbeeld van een vernieuwde, interactieve website voor een Afro-Caribisch islamitisch platform over culturele identiteit en erfgoed. Bezoekers lezen een dagelijkse reminder, houden een streak bij, filteren posts op Ramadan, Keti-Koti, Islam en West-Afrika en Dawah, bekijken events met aftelklok, worden lid per maand of per jaar, melden zich aan als vrijwilliger en vinden social media, YouTube en doneren. Zwarte achtergrond met antraciet vlakken en goud.">
+<meta name="claude:search" content="Voorbeeld van een vernieuwde, interactieve website voor een Afro-Caribisch islamitisch platform over culturele identiteit en erfgoed. Bezoekers lezen een dagelijkse reminder, houden een streak bij, filteren posts op Ramadan, Keti-Koti, Islam en West-Afrika en Dawah, bekijken events met aftelklok, worden lid per maand of per jaar, melden zich aan als vrijwilliger en zien gebedstijden, lezen sociaal en cultureel nieuws en vinden social media, YouTube en doneren. Zwarte achtergrond met antraciet vlakken en goud.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,7 @@ nav ul a{text-decoration:none;font-weight:500}
 </style>
 <nav><div class="w">
   <a class="logo" href="#top"><img src="logo.png" alt="Iyaaba Foundation" height="44"></a>
-  <ul><li><a href="#wie">Wie zijn wij</a></li><li><a href="#reminder">Daily reminder</a></li><li><a href="#posts">Actueel</a></li><li><a href="#media">Media</a></li><li><a href="#events">Events &amp; cursus</a></li><li><a href="#vrijwilliger">Vrijwilliger</a></li><li><a href="#doneer">Doneer</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#wie">Wie zijn wij</a></li><li><a href="#gebed">Gebedstijden</a></li><li><a href="#nieuws">Nieuws</a></li><li><a href="#posts">Actueel</a></li><li><a href="#media">Media</a></li><li><a href="#events">Events &amp; cursus</a></li><li><a href="#vrijwilliger">Vrijwilliger</a></li><li><a href="#doneer">Doneer</a></li><li><a href="#contact">Contact</a></li></ul>
   <a class="btn" href="#lid">Word lid</a>
 </div></nav>
 
@@ -127,6 +127,41 @@ nav ul a{text-decoration:none;font-weight:500}
   </div>
 </section>
 
+
+<style>
+.gb{padding-block:56px;border-bottom:1px solid var(--line)}
+.gh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.gh p{margin:6px 0 0;color:var(--mute)}
+.next{font-size:clamp(20px,3vw,26px);font-weight:600;margin-top:8px}
+.next b{color:var(--gold)}
+.pt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.pt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pt div{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px 14px;text-align:center}
+.pt span{display:block;color:var(--mute);font-size:14px}
+.pt b{display:block;font-family:Syne,sans-serif;font-size:clamp(22px,3vw,30px);margin-top:4px}
+.pt .on{background:var(--gold);color:#0b0b0c;border-color:var(--gold)}
+.pt .on span{color:#0b0b0c}
+.pt .past{opacity:.55}
+.ga{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+</style>
+<section class="gb" id="gebed">
+  <div class="w">
+    <div class="gh">
+      <div>
+        <h2>Gebedstijden</h2>
+        <p id="gloc">Rotterdam · <span id="gdate"></span></p>
+        <div class="next" id="gnext"></div>
+      </div>
+      <button class="btn o" id="gps" type="button">Gebruik mijn locatie</button>
+    </div>
+    <div class="pt" id="ptimes"><p class="note">Gebedstijden laden…</p></div>
+    <div class="ga">
+      <a class="btn" href="https://mawaqit.net/nl/" target="_blank" rel="noopener">Vind een moskee op Mawaqit</a>
+      <a class="btn o" href="https://mawaqit.net/nl/" target="_blank" rel="noopener">Exacte tijden van je moskee</a>
+    </div>
+    <p class="note" style="margin-top:14px">Berekende tijden (Muslim World League). Je moskee kan een paar minuten afwijken: volg altijd de tijden en iqama van je eigen moskee.</p>
+  </div>
+</section>
 <style>
 .wie{padding-block:64px;background:var(--soft)}
 .wie .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px}
@@ -174,13 +209,33 @@ nav ul a{text-decoration:none;font-weight:500}
 <section class="posts" id="posts">
   <div class="w">
     <div class="ph">
-      <div><h2>Actueel uit de gemeenschap</h2><p class="note">Gebaseerd op posts die nu op iyaaba.com staan; korte teksten en like-aantallen zijn voorbeelden.</p></div>
+      <div><h2>Uit onze gemeenschap</h2><p class="note">Gebaseerd op posts die nu op iyaaba.com staan; korte teksten en like-aantallen zijn voorbeelden.</p></div>
       <div class="chips" id="chips"></div>
     </div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
+
+<style>
+.nw{padding-block:64px;background:var(--soft)}
+.nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.ni{display:block;text-decoration:none;padding:20px 0;border-top:1px solid var(--line)}
+.ni small{color:var(--gold);font-weight:600}
+.ni h3{font-size:21px;margin:6px 0}
+.ni p{margin:0;color:var(--mute)}
+.ni em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:8px}
+.ni:hover h3{text-decoration:underline}
+</style>
+<section class="nw" id="nieuws">
+  <div class="w">
+    <div class="ph">
+      <div><h2>Sociaal &amp; cultureel nieuws</h2><p class="note">Ontwikkelingen in de samenleving, cultuur en diaspora. Voorbeeldberichten — de redactie vult dit aan.</p></div>
+      <div class="chips" id="nchips"></div>
+    </div>
+    <div class="nl" id="nlist"></div>
+  </div>
+</section>
 <style>
 .vid{background:var(--deep);color:#f2efe8;padding-block:64px}
 .vid .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
@@ -351,6 +406,7 @@ footer .logo{color:#fff}
 </style>
 <footer><div class="w"><img src="logo.png" alt="Iyaaba Foundation" height="56"><span>Stichting IYAABA · Rotterdam · info@iyaaba.com</span><span>Home · Bibliotheek · Media · Events &amp; cursus · Doneer &amp; steun</span></div></footer>
 
+<script src="adhan.min.js"></script>
 <script>
 {
 const Q=[
@@ -446,6 +502,49 @@ drawRoles();
 $('roles').addEventListener('click',e=>{const b=e.target.closest('.role');if(!b)return;const r=b.textContent;rs=rs.includes(r)?rs.filter(x=>x!==r):[...rs,r];drawRoles()});
 $('vform').addEventListener('submit',e=>{e.preventDefault();$('vmsg').textContent='Jazakallahu khairan, '+$('vnaam').value.trim()+'! '+(rs.length?'Je koos: '+rs.join(', ')+'. ':'')+'Dit is een voorbeeld: er is niets verstuurd.';$('vform').reset();rs=[];drawRoles()});
 
+
+
+// ---- Gebedstijden ----
+const PN=[['fajr','Fajr'],['sunrise','Shuruq'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']];
+let loc=S('iy-loc')||{lat:51.9225,lng:4.47917,name:'Rotterdam'};
+const hm=t=>t.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+const drawPrayer=()=>{
+  if(!window.adhan){$('ptimes').innerHTML='<p class="note">Gebedstijden konden niet laden.</p>';return}
+  const A=window.adhan,c=new A.Coordinates(loc.lat,loc.lng),p=A.CalculationMethod.MuslimWorldLeague();
+  p.highLatitudeRule=A.HighLatitudeRule.recommended(c);
+  const now=new Date(),t=new A.PrayerTimes(c,now,p);
+  let nk=PN.find(([k])=>k!=='sunrise'&&t[k]>now),nt;
+  if(nk)nt=t[nk[0]];else{const tm=new Date(now);tm.setDate(now.getDate()+1);nt=new A.PrayerTimes(c,tm,p).fajr;nk=['fajr','Fajr']}
+  $('gloc').firstChild.textContent=loc.name+' · ';
+  $('gdate').textContent=now.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
+  $('ptimes').innerHTML=PN.map(([k,n])=>'<div class="'+(k===nk[0]&&t[k]>now?'on':t[k]<now?'past':'')+'"><span>'+n+'</span><b>'+hm(t[k])+'</b></div>').join('');
+  const ms=nt-now,h=Math.floor(ms/36e5),m=Math.ceil(ms%36e5/6e4);
+  $('gnext').innerHTML='Volgend gebed: <b>'+nk[1]+'</b> om '+hm(nt)+' · nog '+(h?h+'u ':'')+m+'m';
+};
+drawPrayer();setInterval(drawPrayer,30000);
+const ROT={lat:51.9225,lng:4.47917,name:'Rotterdam'};
+const gpsLabel=()=>{$('gps').textContent=loc.name==='Rotterdam'?'Gebruik mijn locatie':'Terug naar Rotterdam'};
+gpsLabel();
+$('gps').addEventListener('click',()=>{
+  if(loc.name!=='Rotterdam'){loc=ROT;W('iy-loc',loc);gpsLabel();drawPrayer();return}
+  if(!navigator.geolocation){$('gps').textContent='Locatie niet beschikbaar';return}
+  $('gps').textContent='Locatie zoeken…';
+  navigator.geolocation.getCurrentPosition(pos=>{loc={lat:pos.coords.latitude,lng:pos.coords.longitude,name:'Jouw locatie'};W('iy-loc',loc);gpsLabel();drawPrayer()},
+    ()=>{$('gps').textContent='Geen toegang tot locatie'},{timeout:10000});
+});
+
+// ---- Sociaal & cultureel nieuws ----
+let NEWS=[],ncur='Alles';
+const drawNews=()=>{
+  const cs=['Alles',...new Set(NEWS.map(n=>n.cat))];
+  $('nchips').innerHTML=cs.map(c=>'<button class="chip" data-c="'+esc(c)+'" aria-pressed="'+(c===ncur)+'">'+esc(c)+'</button>').join('');
+  $('nlist').innerHTML=NEWS.filter(n=>ncur==='Alles'||n.cat===ncur).sort((a,b)=>a.date<b.date?1:-1).map(n=>{
+    const [y,mo,da]=n.date.split('-').map(Number),dt=new Date(y,mo-1,da).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+    return '<a class="ni" href="'+esc(n.url)+'" target="_blank" rel="noopener"><small>'+esc(n.cat)+' · '+esc(dt)+'</small><h3>'+esc(n.title)+'</h3><p>'+esc(n.text)+'</p><em>Bron: '+esc(n.source)+'</em></a>'
+  }).join('');
+};
+fetch('news.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{NEWS=d;drawNews()}).catch(()=>{$('nlist').innerHTML='<p class="note">Nieuws kon niet laden.</p>'});
+$('nchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;ncur=b.dataset.c;drawNews()});
 
 // ---- Webapp: installeren, meldingen, agenda ----
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
