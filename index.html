@@ -509,7 +509,7 @@ nav .btn{white-space:nowrap;flex:none}
 .mj{padding-block:64px;background:var(--soft)}
 .mj .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
 @media(max-width:860px){.mj .w{grid-template-columns:minmax(0,1fr)}}
-.pas{border-radius:24px;padding:24px;background:linear-gradient(135deg,var(--chip),var(--bg));border:1px solid var(--gold);display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:center}
+.pas{border-radius:24px;padding:24px;background:linear-gradient(135deg,var(--chip),var(--bg));border:1px solid var(--gold);display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:16px;align-items:center}
 .pas .k{color:var(--gtx);font-weight:600;font-size:14px}
 .pas h3{font-size:24px;margin:6px 0}
 .pas p{margin:0;color:var(--mute);font-size:14px}
@@ -528,7 +528,7 @@ nav .btn{white-space:nowrap;flex:none}
     <div>
       <h3 style="font-size:22px;margin-bottom:8px">Mijn aanmeldingen</h3>
       <ul class="my" id="mylist"></ul>
-      <p class="note" style="margin-top:12px">Testversie: je pas en aanmeldingen staan alleen op deze telefoon.</p>
+      <p class="note" style="margin-top:12px">Je aanmeldingen voor events staan op deze telefoon. Je ledenpas staat veilig online en werkt op elk apparaat waarop je inlogt.</p>
     </div>
   </div>
 </section>
@@ -643,6 +643,8 @@ footer .logo{color:#fff}
   <a href="#mijn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Mijn</a>
 </div>
 <script src="qrcode.min.js"></script>
+<script src="supabase.min.js"></script>
+<script src="iy-backend.js"></script>
 <script src="adhan.min.js"></script>
 <script>
 {
@@ -734,7 +736,44 @@ let plan='m';
 const drawPlans=()=>{$('plans').innerHTML=PL.map(o=>'<button type="button" class="plan" data-k="'+o.k+'" aria-pressed="'+(o.k===plan)+'"><span>'+o.x+'</span><b>'+o.p+'</b><span>'+o.s+'</span></button>').join('');const o=PL.find(o=>o.k===plan);$('lbtn').textContent='Word lid voor '+o.p+' '+o.s};
 drawPlans();
 $('plans').addEventListener('click',e=>{const b=e.target.closest('.plan');if(!b)return;plan=b.dataset.k;drawPlans()});
-$('lform').addEventListener('submit',e=>{e.preventDefault();const o=PL.find(o=>o.k===plan);W('iy-member',{name:$('lnaam').value.trim(),plan:o.p+' '+o.s,nr:'IY-'+String(Math.floor(1e5+Math.random()*9e5)),since:new Date().toLocaleDateString('nl-NL',{month:'long',year:'numeric'})});setTimeout(()=>{window.drawPas&&window.drawPas()},0);$('lmsg').textContent='Welkom in de community, '+$('lnaam').value.trim()+'! Je koos '+o.p+' '+o.s+'. In de echte site ga je nu door naar de betaling. Dit is een voorbeeld: er is niets verstuurd.';$('lform').reset()});
+const planKey=()=>plan==='j'?'jaar':'maand';
+const bunqLink='https://bunq.me/StichtingIyaaba';
+const payStep=async(box,m)=>{
+  const amt=m.plan==='jaar'?'120':'10';
+  box.innerHTML='<p style="margin:0 0 10px">Welkom, '+esc(m.name)+'! Je lidnummer is <b>'+esc(m.member_nr)+'</b>. Betaal om je ledenpas te activeren.</p><button type="button" class="btn" id="paynow">Betaal € '+amt+' met iDEAL</button><div id="payinfo" class="note" style="margin-top:10px"></div>';
+  $('paynow').addEventListener('click',async()=>{
+    $('paynow').disabled=true;$('payinfo').textContent='Even geduld…';
+    const r=await IY.pay().catch(()=>'fout');
+    if(r==='ok')return;
+    $('paynow').disabled=false;
+    $('payinfo').innerHTML=r==='mollie_niet_ingesteld'
+      ?'Online betalen wordt binnenkort aangezet. Maak nu € '+amt+' over via <a href="'+bunqLink+'" target="_blank" rel="noopener">bunq.me/StichtingIyaaba</a> of naar NL92 BUNQ 2099 2235 21, met je lidnummer <b>'+esc(m.member_nr)+'</b> als omschrijving. Het bestuur activeert je pas zodra je betaling binnen is.'
+      :'Betalen lukte niet. Probeer het later opnieuw.';
+  });
+  drawPas();
+};
+const codeStep=(box,email,done)=>{
+  box.innerHTML='<p style="margin:0 0 10px">We hebben een e-mail gestuurd naar <b>'+esc(email)+'</b>. Typ de code uit de mail, of tik op de link in de mail.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Code uit de e-mail" style="flex:1;min-width:150px;min-height:48px;border-radius:14px;border:1px solid var(--fline);padding:10px 14px;background:var(--field);color:var(--fink);font-size:16px"><button type="button" class="btn" id="otpok">Bevestig</button></div><div class="note" id="otpmsg" style="margin-top:8px"></div>';
+  $('otpok').addEventListener('click',async()=>{
+    $('otpmsg').textContent='Controleren…';
+    try{await IY.verifyCode(email,$('otp').value);$('otpmsg').textContent='';await done()}catch(err){$('otpmsg').textContent='Die code klopt niet of is verlopen. Probeer opnieuw.'}
+  });
+};
+const finishJoin=async()=>{
+  const j=S('iy-join');if(!j)return;
+  try{const m=await IY.join(j.name,j.phone,j.plan);try{localStorage.removeItem('iy-join')}catch(e){};W('iy-member',{name:m.name});await payStep($('lmsg'),m)}
+  catch(err){$('lmsg').textContent='Aanmelden lukte niet: '+(err.message||err)}
+};
+$('lform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const j={name:$('lnaam').value.trim(),email:$('lmail').value.trim(),phone:$('ltel').value.trim(),plan:planKey()};
+  W('iy-join',j);
+  const u=await IY.user();
+  if(u){await finishJoin();return}
+  $('lmsg').textContent='E-mail versturen…';
+  try{await IY.sendCode(j.email);codeStep($('lmsg'),j.email,finishJoin)}
+  catch(err){$('lmsg').textContent='Versturen lukte niet. Controleer je e-mailadres en probeer het over een minuut opnieuw.'}
+});
 
 const R=['Opbouw & afbouw','Ontvangst & gastvrijheid','Iftar & keuken','Foto & video','Social media','Kinderactiviteiten','Zusterscomité'];
 let rs=[];
@@ -804,9 +843,28 @@ $('elist').addEventListener('click',e=>{
 });
 
 // ---- Mijn IYAABA ----
-window.drawPas=()=>{
-  const m=S('iy-member');
-  $('pas').innerHTML=m?'<div class="pas"><div><div class="k">Lid van de IYAABA community</div><h3>'+esc(m.name)+'</h3><p>Lidnummer '+esc(m.nr)+'</p><p>'+esc(m.plan)+' · lid sinds '+esc(m.since)+'</p></div><div class="q">'+qrSvg('IYAABA-LID|'+m.nr)+'</div></div>':'<div class="pas" style="grid-template-columns:minmax(0,1fr)"><div><div class="k">Nog geen lid</div><h3>Je digitale ledenpas</h3><p style="margin-bottom:14px">Word lid en je pas met QR-code verschijnt hier.</p><a class="btn" href="#lid">Word lid</a></div></div>';
+const pasMsg=(k,h,p,extra)=>'<div class="pas" style="grid-template-columns:minmax(0,1fr)"><div><div class="k">'+k+'</div><h3>'+h+'</h3><p style="margin-bottom:14px">'+p+'</p>'+(extra||'')+'</div></div>';
+window.drawPas=async()=>{
+  const box=$('pas');
+  if(!window.IY){box.innerHTML=pasMsg('Ledenpas','Even geen verbinding','Probeer het later opnieuw.');return}
+  const u=await IY.user();
+  if(!u){
+    box.innerHTML=pasMsg('Al lid?','Log in voor je ledenpas','Vul je e-mailadres in. Je krijgt een code om in te loggen, ook op een nieuwe telefoon.','<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pmail" type="email" autocomplete="email" placeholder="E-mailadres" style="flex:1;min-width:180px;min-height:48px;border-radius:14px;border:1px solid var(--fline);padding:10px 14px;background:var(--field);color:var(--fink);font-size:16px"><button type="button" class="btn" id="plog">Stuur code</button></div><div id="pstep" style="margin-top:12px"></div><p style="margin-top:12px"><a href="#lid">Nog geen lid? Word lid</a></p>');
+    $('plog').addEventListener('click',async()=>{const em=$('pmail').value.trim();if(!em)return;$('pstep').textContent='E-mail versturen…';try{await IY.sendCode(em);codeStep($('pstep'),em,async()=>{await finishJoin();drawPas()})}catch(err){$('pstep').textContent='Versturen lukte niet. Probeer het over een minuut opnieuw.'}});
+    return;
+  }
+  const m=await IY.member(),role=await IY.role();
+  const foot='<p class="note" style="margin-top:14px;display:flex;gap:14px;flex-wrap:wrap"><span>Ingelogd als '+esc(u.email)+'</span>'+(role?'<a href="scan.html">Passen scannen</a>':'')+(role==='beheer'?'<a href="beheer.html">Ledenbeheer</a>':'')+'<a href="#" id="plogout">Uitloggen</a></p>';
+  if(!m){box.innerHTML=pasMsg('Nog geen lid','Je digitale ledenpas','Word lid en je pas met QR-code verschijnt hier.','<a class="btn" href="#lid">Word lid</a>')+foot}
+  else if(IY.valid(m)){
+    W('iy-member',{name:m.name});
+    box.innerHTML='<div class="pas"><div><div class="k">Lid van de IYAABA community</div><h3>'+esc(m.name)+'</h3><p>Lidnummer '+esc(m.member_nr)+'</p><p>'+(m.plan==='jaar'?'€ 120 per jaar':'€ 10 per maand')+' · geldig t/m '+esc(IY.fmt(m.paid_until))+'</p><p style="margin-top:8px">Laat deze code scannen bij de ingang.</p></div><div class="q">'+qrSvg('IYAABA:'+m.qr_token)+'</div></div>'+foot;
+  }else{
+    const verl=m.status==='active'&&m.paid_until;
+    box.innerHTML=pasMsg(verl?'Lidmaatschap verlopen':'Wacht op betaling',esc(m.name)+' · '+esc(m.member_nr),verl?'Je pas was geldig t/m '+esc(IY.fmt(m.paid_until))+'. Verleng om hem weer te gebruiken.':m.status==='cancelled'?'Je lidmaatschap is stopgezet. Neem contact op met het bestuur.':'Je pas wordt actief zodra je betaling binnen is.',m.status==='cancelled'?'':'<div id="pp"></div>')+foot;
+    if(m.status!=='cancelled')payStep($('pp'),m).catch(()=>{});
+  }
+  const lo=$('plogout');if(lo)lo.addEventListener('click',async e=>{e.preventDefault();await IY.logout();drawPas()});
 };
 const drawMy=()=>{
   const R=S('iy-rsvp')||{},V=S('iy-vol')||{},li=[];
@@ -816,6 +874,7 @@ const drawMy=()=>{
 };
 $('mylist').addEventListener('click',e=>{const b=e.target.closest('.myt');if(!b)return;const ev=E.find(x=>x.id===b.dataset.id),R=S('iy-rsvp')||{};ticket(ev,R[ev.id]);$('cxl').addEventListener('click',()=>{delete R[ev.id];W('iy-rsvp',R);closeM();drawEv();drawMy()})});
 drawEv();drawPas();drawMy();
+if(window.IY){IY.sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'){if(S('iy-join'))finishJoin();setTimeout(drawPas,50)}})}
 
 // ---- Nieuw in de islam ----
 $('maatje').addEventListener('click',()=>formM('Vraag een maatje aan','Iemand van IYAABA neemt contact met je op. Alles wat je deelt blijft vertrouwelijk.','<input name="name" required placeholder="Je (voor)naam" '+inp+'><input name="tel" type="tel" required placeholder="Telefoon of e-mail" '+inp+'><select name="v" '+inp+'><option>Ik heb liever een broeder</option><option>Ik heb liever een zuster</option><option>Maakt niet uit</option></select>','Aanvragen',fd=>openM('<h3 style="font-size:24px">Jazakallahu khairan, '+esc(fd.get('name'))+'</h3><p>We nemen snel contact met je op, in sha Allah.</p><p class="note">Testversie: er is nog niets verstuurd.</p>')));

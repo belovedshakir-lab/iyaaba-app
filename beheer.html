@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2c2e33">
+<meta name="robots" content="noindex">
+<title>IYAABA · Ledenbeheer</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f4f4;--ink:#1b1b1b;--card:#fff;--line:#e3e3e3;--mute:#666;--blue:#1474c4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{background:#2c2e33;color:#fff;border-bottom:3px solid #1a8fe3;padding:12px 18px;display:flex;align-items:center;gap:12px}
+header img{height:36px}
+header a{margin-left:auto;color:#fff;font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:20px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:28px 0 10px}
+.note{color:var(--mute);font-size:14px}
+.btn{min-height:40px;padding:8px 16px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink);border:1px solid #bbb}
+.btn.r{background:#a8231b}
+input,select{min-height:44px;border-radius:12px;border:1px solid #ccc;padding:8px 12px;background:#fff;color:#111;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.stats div{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line)}
+.stats b{display:block;font-size:30px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.bar input{flex:1;min-width:200px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.m h3{margin:0;font-size:17px}.m p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.m .a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.t-ok{background:#d9f2e3;color:#0f5a2c}.t-wait{background:#ffe9c7;color:#7a4a00}.t-bad{background:#fbdcd9;color:#8a1c14}
+@media(max-width:640px){.m{grid-template-columns:minmax(0,1fr)}.m .a{justify-content:flex-start}}
+.msg{font-weight:600;color:var(--blue);min-height:1.4em}
+:focus-visible{outline:3px solid #1a8fe3;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><img src="mark.png" alt=""><img src="logo.png" alt="Iyaaba Foundation"><a href="./#mijn">Terug naar app</a></header>
+<main>
+  <h1>Ledenbeheer</h1>
+  <p class="note">Alleen voor het bestuur. Registreer betalingen, beheer passen en geef vrijwilligers scanrechten.</p>
+  <div id="app"><p class="note">Laden…</p></div>
+</main>
+<script src="supabase.min.js"></script>
+<script src="iy-backend.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const app=$('app');let M=[],ST=[],q='',f='alle';
+const today=()=>new Date().toLocaleDateString('sv-SE');
+const state=m=>IY.valid(m)?'ok':m.status==='cancelled'?'stop':m.status==='pending'?'wait':'bad';
+
+const login=()=>{
+  app.innerHTML='<p>Log in met je e-mailadres.</p><div class="bar"><input id="em" type="email" autocomplete="email" placeholder="E-mailadres"><button class="btn" id="go">Stuur code</button></div><div id="st"></div>';
+  $('go').onclick=async()=>{const em=$('em').value.trim();if(!em)return;$('st').textContent='Versturen…';
+    try{await IY.sendCode(em);$('st').innerHTML='<div class="bar"><input id="cd" inputmode="numeric" autocomplete="one-time-code" placeholder="Code uit de e-mail"><button class="btn" id="ok">Inloggen</button></div><p class="note" id="er"></p>';
+      $('ok').onclick=async()=>{try{await IY.verifyCode(em,$('cd').value);start()}catch(e){$('er').textContent='Code klopt niet of is verlopen.'}}}
+    catch(e){$('st').textContent='Versturen lukte niet. Probeer het over een minuut opnieuw.'}};
+};
+
+const claim=(u)=>{
+  app.innerHTML='<p>Je bent ingelogd als '+esc(u.email)+', maar je bent nog geen beheerder.</p><p>Eerste beheerder? Vul de eenmalige installatiecode in.</p><div class="bar"><input id="sc" placeholder="Installatiecode"><button class="btn" id="cl">Word beheerder</button></div><p class="msg" id="cm"></p><button class="btn o" id="lo">Uitloggen</button>';
+  $('cl').onclick=async()=>{const {data,error}=await IY.sb.rpc('claim_admin',{p_code:$('sc').value.trim()});$('cm').textContent=error?error.message:data;if(!error&&data.startsWith('Je bent'))setTimeout(start,800)};
+  $('lo').onclick=async()=>{await IY.logout();login()};
+};
+
+const load=async()=>{
+  const r1=await IY.sb.from('members').select('*').order('created_at',{ascending:false});
+  const r2=await IY.sb.from('staff').select('*').order('created_at');
+  M=r1.data||[];ST=r2.data||[];draw();
+};
+
+const draw=()=>{
+  const c={ok:0,wait:0,bad:0,stop:0};M.forEach(m=>c[state(m)]++);
+  const list=M.filter(m=>(f==='alle'||state(m)===f)&&(!q||(m.name+' '+m.email+' '+m.member_nr).toLowerCase().includes(q)));
+  app.innerHTML='<div class="stats"><div><b>'+c.ok+'</b>Actieve leden</div><div><b>'+c.wait+'</b>Wacht op betaling</div><div><b>'+c.bad+'</b>Verlopen</div><div><b>'+M.length+'</b>Totaal aanmeldingen</div></div>'+
+  '<div class="bar"><input id="q" placeholder="Zoek op naam, e-mail of lidnummer" value="'+esc(q)+'"><select id="f"><option value="alle">Alle leden</option><option value="ok">Actief</option><option value="wait">Wacht op betaling</option><option value="bad">Verlopen</option><option value="stop">Stopgezet</option></select><button class="btn o" id="csv">Kopieer lijst</button></div><p class="msg" id="msg" aria-live="polite"></p>'+
+  (list.map(m=>{const s=state(m);const tag={ok:'<span class="tag t-ok">Actief</span>',wait:'<span class="tag t-wait">Wacht op betaling</span>',bad:'<span class="tag t-bad">Verlopen</span>',stop:'<span class="tag t-bad">Stopgezet</span>'}[s];
+    return '<div class="m"><div><h3>'+esc(m.name)+tag+'</h3><p>'+esc(m.member_nr)+' · '+esc(m.email)+(m.phone?' · '+esc(m.phone):'')+'</p><p>'+(m.plan==='jaar'?'€ 120 per jaar':'€ 10 per maand')+(m.paid_until?' · betaald t/m '+esc(IY.fmt(m.paid_until)):' · nog niets betaald')+(m.mollie_subscription_id?' · automatische incasso via Mollie':'')+'</p></div><div class="a">'+
+    '<button class="btn pay" data-id="'+m.id+'">Betaling ontvangen</button>'+
+    (m.status==='cancelled'?'<button class="btn o act" data-id="'+m.id+'">Heractiveren</button>':'<button class="btn o cxl" data-id="'+m.id+'">Stopzetten</button>')+
+    '<button class="btn o qr" data-id="'+m.id+'">Nieuwe QR</button></div></div>'}).join('')||'<p class="note">Geen leden gevonden.</p>')+
+  '<h2>Medewerkers</h2><p class="note">Beheer kan alles hier. Scanners kunnen alleen passen controleren bij de ingang. De persoon moet eerst één keer inloggen in de app.</p>'+
+  ST.map(s=>'<div class="m"><div><h3>'+esc(s.email)+'</h3><p>'+(s.role==='beheer'?'Beheer':'Scanner')+'</p></div><div class="a"><button class="btn o rm" data-id="'+s.user_id+'">Verwijderen</button></div></div>').join('')+
+  '<div class="bar"><input id="nem" type="email" placeholder="E-mailadres medewerker"><select id="nrl"><option value="scanner">Scanner</option><option value="beheer">Beheer</option></select><button class="btn" id="add">Toevoegen</button></div>'+
+  '<p class="note" style="margin-top:24px"><a href="scan.html">Naar de scanner</a> · <a href="#" id="lo">Uitloggen</a></p>';
+  $('f').value=f;
+  $('q').oninput=e=>{q=e.target.value.toLowerCase();const p=e.target.selectionStart;draw();$('q').focus();$('q').setSelectionRange(p,p)};
+  $('f').onchange=e=>{f=e.target.value;draw()};
+  $('lo').onclick=async e=>{e.preventDefault();await IY.logout();login()};
+  $('csv').onclick=async()=>{const t='Lidnummer\tNaam\tE-mail\tTelefoon\tPlan\tStatus\tBetaald t/m\n'+M.map(m=>[m.member_nr,m.name,m.email,m.phone||'',m.plan,m.status,m.paid_until||''].join('\t')).join('\n');try{await navigator.clipboard.writeText(t);$('msg').textContent='Lijst gekopieerd. Plak hem in Excel of Google Sheets.'}catch(e){$('msg').textContent='Kopiëren lukte niet.'}};
+  $('add').onclick=async()=>{const {data,error}=await IY.sb.rpc('admin_add_staff',{p_email:$('nem').value,p_role:$('nrl').value});$('msg').textContent=error?error.message:data;load()};
+  app.onclick=async e=>{
+    const b=e.target.closest('button');if(!b||!b.dataset.id)return;const id=b.dataset.id,m=M.find(x=>x.id===id);
+    if(b.classList.contains('pay')){
+      const amt=m.plan==='jaar'?120:10;
+      const extra=m.plan==='jaar'?'1 jaar':'1 maand';
+      if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Bevestig € '+amt+' ontvangen (+'+extra+')';return}
+      const {error}=await IY.sb.rpc('admin_mark_paid',{p_member:id,p_amount:amt,p_note:'Handmatig geregistreerd'});
+      if(error){$('msg').textContent=error.message;return}
+      await load();$('msg').textContent='Betaling geregistreerd voor '+m.name+'. De pas is actief.';
+    }
+    if(b.classList.contains('cxl')||b.classList.contains('act')){
+      const st=b.classList.contains('cxl')?'cancelled':'active';
+      if(!b.dataset.sure){b.dataset.sure=1;b.textContent=st==='cancelled'?'Zeker? Tik nogmaals':'Zeker? Tik nogmaals';return}
+      const {error}=await IY.sb.rpc('admin_set_status',{p_member:id,p_status:st});
+      await load();$('msg').textContent=error?error.message:(st==='cancelled'?m.name+' is stopgezet. Stop ook een automatische incasso in Mollie.':m.name+' is weer actief.');
+    }
+    if(b.classList.contains('qr')){
+      if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Oude QR werkt dan niet meer. Tik nogmaals';return}
+      const {error}=await IY.sb.rpc('admin_new_qr',{p_member:id});
+      await load();$('msg').textContent=error?error.message:'Nieuwe QR-code gemaakt voor '+m.name+'. De oude werkt niet meer.';
+    }
+    if(b.classList.contains('rm')){
+      if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Zeker? Tik nogmaals';return}
+      const {error}=await IY.sb.rpc('admin_remove_staff',{p_user:id});
+      await load();$('msg').textContent=error?error.message:'Medewerker verwijderd.';
+    }
+  };
+};
+
+const start=async()=>{
+  const u=await IY.user();if(!u){login();return}
+  const role=await IY.role();
+  if(role!=='beheer'){claim(u);return}
+  await load();
+};
+start();
+}
+</script>
+</body>
+</html>
