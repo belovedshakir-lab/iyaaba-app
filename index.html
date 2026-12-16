@@ -102,6 +102,9 @@ nav .btn{white-space:nowrap;flex:none}
 .card blockquote{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(18px,2.4vw,22px);line-height:1.35;margin:10px 0 10px}
 #ayah{font-family:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:clamp(24px,3.4vw,30px);line-height:1.9;margin:18px 0 4px;text-align:right}
 .card .by a{color:inherit}
+#ayah.long{font-size:clamp(19px,2.6vw,23px);line-height:1.8;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card blockquote.long{font-size:clamp(16px,2.1vw,19px);display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}
+#srcsw .chip{min-height:40px;font-size:14px;padding:6px 14px}
 .card .by{color:#1a8fe3;font-size:14px;font-weight:600}
 .card .act{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .card .btn{background:#1a8fe3;color:var(--ongold);border-color:#1a8fe3}
@@ -125,6 +128,7 @@ nav .btn{white-space:nowrap;flex:none}
     </div>
     <div class="card" id="reminder" aria-live="polite">
       <div class="top"><span id="today"></span><span id="streakTxt"></span></div>
+      <div class="chips" id="srcsw" role="group" aria-label="Kies de bron van je reminder" style="margin-top:12px"></div>
       <p id="ayah" dir="rtl" lang="ar" hidden></p>
       <blockquote id="quote"></blockquote>
       <div class="by" id="theme"></div>
@@ -142,7 +146,7 @@ nav .btn{white-space:nowrap;flex:none}
       <div class="toast" id="toast"></div>
       <button class="btn o" id="install" type="button" hidden style="margin-top:12px">Installeer de app</button>
       <p class="note" id="ioshint" hidden style="color:var(--cmute);margin:10px 0 0">iPhone: tik op Delen en kies Zet op beginscherm.</p>
-      <p class="note" style="color:var(--cmute);margin:6px 0 0">Elke dag een vers uit de Koran, via Quran.com. Nederlandse vertaling: Malak Faris Abdalsalaam.</p>
+      <p class="note" id="srcnote" style="color:var(--cmute);margin:6px 0 0"></p>
     </div>
   </div>
   <svg class="pat" viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 0 24 12 12 24 0 12Z" fill="#1a8fe3"/><path d="M12 6 18 12 12 18 6 12Z" fill="#0b5a9a"/></pattern></defs><rect width="240" height="24" fill="url(#p)"/></svg>
@@ -675,25 +679,34 @@ const q=Q[doy%Q.length];
 $('today').textContent='Reminder van '+d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
 window.REM={text:'Soera '+q[0]};
 {
-  const TR=235,[ch,vs]=q[0].split(':');
-  const strip=t=>{const x=document.createElement('div');x.innerHTML=String(t).replace(/<sup[^>]*>.*?<\/sup>/g,'');return x.textContent.replace(/\s+/g,' ').trim()};
-  const show=r=>{
-    $('ayah').textContent=r.ar;$('ayah').hidden=!r.ar;
+  const strip=t=>{const x=document.createElement('div');x.innerHTML=String(t||'').replace(/<sup[^>]*>.*?<\/sup>/g,'');return x.textContent.replace(/\s+/g,' ').trim()};
+  const SRC=()=>S('iy-src')==='hadith'?'hadith':'quran';
+  const drawSrc=()=>{const v=SRC();$('srcsw').innerHTML=[['quran','Koran · Quran.com'],['hadith','Hadith · HadeethEnc.com']].map(([k,l])=>'<button type="button" class="chip" data-s="'+k+'" aria-pressed="'+(k===v)+'">'+l+'</button>').join('');
+    $('srcnote').textContent=v==='quran'?'Elke dag een vers uit de Koran, via Quran.com. Nederlandse vertaling: Malak Faris Abdalsalaam.':'Elke dag een hadith over deugden en omgangsvormen, via HadeethEnc.com, met uitleg en bron.'};
+  const showQ=r=>{const [ch,vs]=q[0].split(':');
+    $('ayah').textContent=r.ar||'';$('ayah').hidden=!r.ar;$('ayah').classList.remove('long');$('quote').classList.remove('long');
     $('quote').textContent=r.nl?'“'+r.nl+'”':'Lees het vers van vandaag op Quran.com.';
-    $('theme').innerHTML='Thema: '+esc(q[1])+' · <a href="https://quran.com/'+ch+'/'+vs+'" target="_blank" rel="noopener">Soera '+esc(r.name||ch)+' '+esc(q[0])+'</a>';
-    window.REM={text:(r.nl||'')+' ('+(r.name?r.name+' ':'')+q[0]+')'};
-  };
-  const c=S('iy-ayah');
-  if(c&&c.k===q[0]&&c.nl)show(c);else{
-    show({});
-    Promise.all([
-      fetch('https://api.quran.com/api/v4/verses/by_key/'+q[0]+'?translations='+TR+'&fields=text_uthmani').then(r=>r.json()),
-      fetch('https://api.quran.com/api/v4/chapters/'+ch+'?language=nl').then(r=>r.json()).catch(()=>null)
-    ]).then(([v,c2])=>{
-      const r={k:q[0],ar:v.verse.text_uthmani||'',nl:strip((v.verse.translations||[])[0]?.text||''),name:c2?.chapter?.name_simple||''};
-      W('iy-ayah',r);show(r);
-    }).catch(()=>{});
-  }
+    $('theme').innerHTML='Thema: '+esc(q[1])+' · <a href="https://quran.com/'+ch+'/'+vs+'" target="_blank" rel="noopener">Soera '+(r.name?esc(r.name)+' ':'')+esc(q[0])+'</a>';
+    window.REM={text:(r.nl||'')+' ('+(r.name?r.name+' ':'')+q[0]+')'}};
+  const showH=r=>{
+    $('ayah').textContent=r.ar||'';$('ayah').hidden=!r.ar;$('ayah').classList.add('long');$('quote').classList.add('long');
+    $('quote').textContent=r.nl?'“'+r.nl+'”':'De hadith van vandaag wordt geladen…';
+    $('theme').innerHTML=r.id?(r.src?esc(r.src)+' · ':'')+'<a href="https://hadeethenc.com/nl/browse/hadith/'+esc(r.id)+'" target="_blank" rel="noopener">Uitleg op HadeethEnc.com</a>':'<a href="https://hadeethenc.com/nl/home" target="_blank" rel="noopener">HadeethEnc.com</a>';
+    window.REM={text:r.nl||'De hadith van vandaag'}};
+  const loadQ=()=>{const c=S('iy-ayah');if(c&&c.k===q[0]&&c.nl){showQ(c);return}showQ({});
+    const ch=q[0].split(':')[0];
+    Promise.all([fetch('https://api.quran.com/api/v4/verses/by_key/'+q[0]+'?translations=235&fields=text_uthmani').then(r=>r.json()),
+      fetch('https://api.quran.com/api/v4/chapters/'+ch+'?language=nl').then(r=>r.json()).catch(()=>null)])
+    .then(([v,c2])=>{if(SRC()!=='quran')return;const r={k:q[0],ar:v.verse.text_uthmani||'',nl:strip((v.verse.translations||[])[0]?.text),name:c2?.chapter?.name_simple||''};W('iy-ayah',r);showQ(r)}).catch(()=>{})};
+  const loadH=()=>{const c=S('iy-hadith');if(c&&c.k===key&&c.nl){showH(c);return}showH({});
+    const API='https://hadeethenc.com/api/v1/hadeeths/';
+    fetch(API+'list/?language=nl&category_id=5&per_page=1&page=1').then(r=>r.json()).then(l=>{
+      const n=+l.meta.total_items||1;return fetch(API+'list/?language=nl&category_id=5&per_page=1&page='+((doy*7)%n+1)).then(r=>r.json())})
+    .then(l=>fetch(API+'one/?language=nl&id='+l.data[0].id).then(r=>r.json()))
+    .then(h=>{if(SRC()!=='hadith')return;const r={k:key,id:h.id,nl:strip(h.hadeeth||h.title),ar:strip(h.hadeeth_ar),src:[strip(h.attribution),strip(h.grade)].filter(Boolean).join(' · ')};W('iy-hadith',r);showH(r)}).catch(()=>{showH({id:'',nl:''});$('quote').textContent='De hadith kon niet laden. Probeer het later opnieuw.'})};
+  const load=()=>{drawSrc();SRC()==='quran'?loadQ():loadH()};
+  $('srcsw').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;W('iy-src',b.dataset.s);load()});
+  load();
 }
 let days=S('iy-days')||[];
 const drawStreak=()=>{
