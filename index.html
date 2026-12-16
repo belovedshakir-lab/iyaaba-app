@@ -125,7 +125,7 @@ nav ul a{text-decoration:none;font-weight:500}
     <a class="yt" href="https://youtube.com/" target="_blank" rel="noopener"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l14-8z"/></svg></span>YouTube</a>
     <a href="https://tiktok.com/" target="_blank" rel="noopener"><span class="ic">TT</span>TikTok</a>
     <a href="https://facebook.com/" target="_blank" rel="noopener"><span class="ic">f</span>Facebook</a>
-    <a href="https://whatsapp.com/channel/" target="_blank" rel="noopener"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg></span>WhatsApp-kanaal</a>
+    <a href="https://whatsapp.com/channel/0029VbD6Ps4Chq6OquDryk1V" target="_blank" rel="noopener"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg></span>WhatsApp-kanaal</a>
   </div>
 </section>
 
@@ -225,12 +225,14 @@ nav ul a{text-decoration:none;font-weight:500}
 <style>
 .nw{padding-block:64px;background:var(--soft)}
 .nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
-.ni{display:block;text-decoration:none;padding:20px 0;border-top:1px solid var(--line)}
+.ni{display:block;padding:20px 0;border-top:1px solid var(--line)}
 .ni small{color:var(--gold);font-weight:600}
 .ni h3{font-size:21px;margin:6px 0}
 .ni p{margin:0;color:var(--mute)}
 .ni em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:8px}
-.ni:hover h3{text-decoration:underline}
+.ni h3 a{text-decoration:none}.ni h3 a:hover{text-decoration:underline}
+.nf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.nf em{margin:0}
 </style>
 <section class="nw" id="nieuws">
   <div class="w">
@@ -282,12 +284,20 @@ nav ul a{text-decoration:none;font-weight:500}
 .dt small{display:block;font:600 14px Inter,sans-serif;color:var(--red);margin-top:4px}
 .erow h3{font-size:22px}
 .erow p{margin:4px 0 0;color:var(--mute)}
+.wa{display:flex;align-items:center;gap:14px;padding:14px 20px 14px 14px;border:1px solid var(--gold);border-radius:20px;text-decoration:none;margin-bottom:20px}
+.wa:hover{background:var(--soft)}
+.wa b{display:block}.wa small{display:block;color:var(--mute);font-size:14px}
+.sh{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.sh:hover{border-color:var(--gold)}
+.ers{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+@media(max-width:600px){.ers{grid-column:2;flex-direction:row;align-items:center;flex-wrap:wrap}}
 .cd{font-weight:600;background:var(--gold);color:#0b0b0c;border-radius:999px;padding:8px 14px;font-size:14px;white-space:nowrap}
-@media(max-width:600px){.erow{grid-template-columns:76px minmax(0,1fr)}.erow .cd{grid-column:2;justify-self:start}.dt{font-size:28px}}
+@media(max-width:600px){.erow{grid-template-columns:76px minmax(0,1fr)}.dt{font-size:28px}}
 </style>
 <section class="ev" id="events">
   <div class="w">
     <h2>Events &amp; cursus</h2>
+    <a class="wa" href="https://whatsapp.com/channel/0029VbD6Ps4Chq6OquDryk1V" target="_blank" rel="noopener"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d4ad5a" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg><span><b>Volg het kanaal Iyaaba evenementen en mededelingen</b><small>Mis geen event of aankondiging via WhatsApp</small></span></a>
     <div id="elist"></div>
     <p class="note">Voorbeeldplanning; Ramadan-datum is een verwachting.</p>
   </div>
@@ -473,6 +483,7 @@ $('grid').addEventListener('click',async e=>{
   if(s){try{await navigator.clipboard.writeText('https://www.iyaaba.com/');s.textContent='Link gekopieerd'}catch(err){s.textContent='iyaaba.com'}}
 });
 
+const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 const E=[
 {at:new Date(2027,0,16,14,0),t:'Cursus: islam en Afro-Caribische geschiedenis',x:'Startbijeenkomst van een reeks van vier lessen · Rotterdam'},
 {at:new Date(2027,1,8,18,0),t:'Ramadan 1448 begint',x:'Gezamenlijke iftars worden binnenkort aangekondigd'},
@@ -482,7 +493,7 @@ const drawEv=()=>{
   const now=new Date();
   $('elist').innerHTML=E.filter(e=>e.at>now).map(e=>{
     const ms=e.at-now,dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5);
-    return '<div class="erow"><div class="dt">'+e.at.getDate()+'<small>'+e.at.toLocaleDateString('nl-NL',{month:'short',year:'numeric'})+'</small></div><div><h3>'+esc(e.t)+'</h3><p>'+esc(e.x)+'</p></div><span class="cd">Nog '+dd+'d '+hh+'u</span></div>'
+    return '<div class="erow"><div class="dt">'+e.at.getDate()+'<small>'+e.at.toLocaleDateString('nl-NL',{month:'short',year:'numeric'})+'</small></div><div><h3>'+esc(e.t)+'</h3><p>'+esc(e.x)+'</p></div><div class="ers"><span class="cd">Nog '+dd+'d '+hh+'u</span><a class="sh" target="_blank" rel="noopener" href="'+esc(wa(e.t+' · '+e.at.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})+' om '+e.at.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})+'\n'+e.x+'\n\nMeer info: https://www.iyaaba.com/#events'))+'">Deel in WhatsApp</a></div></div>'
   }).join('');
 };
 drawEv();setInterval(drawEv,60000);
@@ -544,7 +555,7 @@ const drawNews=()=>{
   $('nchips').innerHTML=cs.map(c=>'<button class="chip" data-c="'+esc(c)+'" aria-pressed="'+(c===ncur)+'">'+esc(c)+'</button>').join('');
   $('nlist').innerHTML=NEWS.filter(n=>ncur==='Alles'||n.cat===ncur).sort((a,b)=>a.date<b.date?1:-1).map(n=>{
     const [y,mo,da]=n.date.split('-').map(Number),dt=new Date(y,mo-1,da).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
-    return '<a class="ni" href="'+esc(n.url)+'" target="_blank" rel="noopener"><small>'+esc(n.cat)+' · '+esc(dt)+'</small><h3>'+esc(n.title)+'</h3><p>'+esc(n.text)+'</p><em>Bron: '+esc(n.source)+'</em></a>'
+    return '<div class="ni"><small>'+esc(n.cat)+' · '+esc(dt)+'</small><h3><a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.title)+'</a></h3><p>'+esc(n.text)+'</p><div class="nf"><em>Bron: '+esc(n.source)+'</em><a class="sh" target="_blank" rel="noopener" href="'+esc(wa(n.title+'\n'+n.text+'\n\n'+n.url))+'">Deel in WhatsApp</a></div></div>'
   }).join('');
 };
 fetch('news.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{NEWS=d;drawNews()}).catch(()=>{$('nlist').innerHTML='<p class="note">Nieuws kon niet laden.</p>'});
