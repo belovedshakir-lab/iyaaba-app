@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="claude:search" content="Voorbeeld van een vernieuwde, interactieve website voor een Afro-Caribisch islamitisch platform over culturele identiteit en erfgoed. Bezoekers lezen een dagelijkse reminder, houden een streak bij, filteren posts op Ramadan, Keti-Koti, Islam en West-Afrika en Dawah, bekijken events met aftelklok, worden lid per maand of per jaar, melden zich aan als vrijwilliger en zien gebedstijden, lezen sociaal en cultureel nieuws en vinden social media, YouTube en doneren. Zwart en wit met helderblauw, zoals de huidige iyaaba.com, met een blauw handgeschreven logo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0b;--ink:#f2f2f2;--deep:#151515;--gold:#1a8fe3;--gtx:#5fb3f0;--red:#5fb3f0;--soft:#171717;--line:#2e2e2e;--mute:#a8a8a8;--ongold:#ffffff;--chip:#242424;--hero:radial-gradient(120% 90% at 80% 20%,#2a2a2a,#0b0b0b 70%);--bink:#f2f2f2;--bmute:#c9c9c9;--bline:#333333;--bchip:#242424;--card:#1c1c1c;--cink:#f2f2f2;--cmute:#a8a8a8;--cline:#333333;--field:#0b0b0b;--fink:#f2f2f2;--fline:#3a3a3a;--foot:#000000}
 :root[data-mode=day]{color-scheme:light;--bg:#ffffff;--ink:#1b1b1b;--deep:#111111;--gold:#1474c4;--gtx:#1474c4;--red:#1474c4;--soft:#f4f4f4;--line:#e3e3e3;--mute:#666666;--ongold:#ffffff;--chip:#ececec;--hero:radial-gradient(120% 90% at 80% 20%,#3a3a3a,#111111 70%);--bink:#f2f2f2;--bmute:#c9c9c9;--bline:#333333;--bchip:#1c1c1c;--card:#ffffff;--cink:#1b1b1b;--cmute:#666666;--cline:#e6e6e6;--field:#ffffff;--fink:#1b1b1b;--fline:#d0d0d0;--foot:#0a0a0a}
@@ -99,7 +99,9 @@ nav .btn{white-space:nowrap;flex:none}
 @media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);color:var(--cink);border:1px solid var(--cline);border-radius:28px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
 .card .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--cmute);flex-wrap:wrap}
-.card blockquote{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(21px,2.8vw,27px);line-height:1.22;margin:20px 0 10px}
+.card blockquote{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(18px,2.4vw,22px);line-height:1.35;margin:10px 0 10px}
+#ayah{font-family:"Amiri Quran","Amiri","Scheherazade New","Noto Naskh Arabic",serif;font-size:clamp(24px,3.4vw,30px);line-height:1.9;margin:18px 0 4px;text-align:right}
+.card .by a{color:inherit}
 .card .by{color:#1a8fe3;font-size:14px;font-weight:600}
 .card .act{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .card .btn{background:#1a8fe3;color:var(--ongold);border-color:#1a8fe3}
@@ -123,6 +125,7 @@ nav .btn{white-space:nowrap;flex:none}
     </div>
     <div class="card" id="reminder" aria-live="polite">
       <div class="top"><span id="today"></span><span id="streakTxt"></span></div>
+      <p id="ayah" dir="rtl" lang="ar" hidden></p>
       <blockquote id="quote"></blockquote>
       <div class="by" id="theme"></div>
       <div class="streak" id="streak"></div>
@@ -139,7 +142,7 @@ nav .btn{white-space:nowrap;flex:none}
       <div class="toast" id="toast"></div>
       <button class="btn o" id="install" type="button" hidden style="margin-top:12px">Installeer de app</button>
       <p class="note" id="ioshint" hidden style="color:var(--cmute);margin:10px 0 0">iPhone: tik op Delen en kies Zet op beginscherm.</p>
-      <p class="note" style="color:var(--cmute);margin:6px 0 0">Voorbeeldteksten — de stichting kiest de echte reminders.</p>
+      <p class="note" style="color:var(--cmute);margin:6px 0 0">Elke dag een vers uit de Koran, via Quran.com. Nederlandse vertaling: Malak Faris Abdalsalaam.</p>
     </div>
   </div>
   <svg class="pat" viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 0 24 12 12 24 0 12Z" fill="#1a8fe3"/><path d="M12 6 18 12 12 18 6 12Z" fill="#0b5a9a"/></pattern></defs><rect width="240" height="24" fill="url(#p)"/></svg>
@@ -653,13 +656,12 @@ footer .logo{color:#fff}
 <script>
 {
 const Q=[
-["Begin je dag met bismillah, en geef wat je doet een goede intentie.","Niyyah"],
-["We zijn geschapen in volkeren en stammen, opdat we elkaar leren kennen. (vrij naar 49:13)","Eenheid"],
-["Ken je geschiedenis: lees vandaag iets over de islam in West-Afrika.","Erfgoed"],
-["Geef vandaag sadaqah, hoe klein ook. Een glimlach telt mee.","Sadaqah"],
-["Denk vandaag aan de voorouders die hun geloof en naam moesten verbergen.","Herinnering"],
-["Bel iemand uit de gemeenschap die je al lang niet hebt gesproken.","Broederschap & zusterschap"],
-["Maak na het gebed vijf minuten tijd voor dhikr.","Dhikr"]
+['2:152','Gedenken'],['2:153','Geduld'],['2:186','Dua'],['2:286','Hoop'],['3:139','Moed'],['3:159','Zachtheid'],
+['3:173','Vertrouwen'],['3:200','Standvastigheid'],['8:46','Eenheid'],['9:51','Overgave'],['11:115','Geduld'],['12:87','Hoop'],
+['13:28','Rust in het hart'],['14:7','Dankbaarheid'],['16:128','Ihsan'],['17:23','Ouders'],['20:114','Kennis'],['21:87','Dua'],
+['25:63','Nederigheid'],['28:24','Dua'],['29:69','Inzet'],['31:17','Gebed en geduld'],['33:41','Dhikr'],['39:53','Vergeving'],
+['40:60','Dua'],['49:10','Broederschap'],['49:13','Eenheid'],['50:16','Nabijheid'],['65:3','Tawakkul'],['93:5','Hoop'],
+['94:5','Na moeite komt gemak'],['103:3','Elkaar aansporen']
 ];
 const S=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -671,8 +673,28 @@ const key=kf(d);
 const doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
 const q=Q[doy%Q.length];
 $('today').textContent='Reminder van '+d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
-$('quote').textContent=q[0];
-$('theme').textContent='Thema: '+q[1];
+window.REM={text:'Soera '+q[0]};
+{
+  const TR=235,[ch,vs]=q[0].split(':');
+  const strip=t=>{const x=document.createElement('div');x.innerHTML=String(t).replace(/<sup[^>]*>.*?<\/sup>/g,'');return x.textContent.replace(/\s+/g,' ').trim()};
+  const show=r=>{
+    $('ayah').textContent=r.ar;$('ayah').hidden=!r.ar;
+    $('quote').textContent=r.nl?'“'+r.nl+'”':'Lees het vers van vandaag op Quran.com.';
+    $('theme').innerHTML='Thema: '+esc(q[1])+' · <a href="https://quran.com/'+ch+'/'+vs+'" target="_blank" rel="noopener">Soera '+esc(r.name||ch)+' '+esc(q[0])+'</a>';
+    window.REM={text:(r.nl||'')+' ('+(r.name?r.name+' ':'')+q[0]+')'};
+  };
+  const c=S('iy-ayah');
+  if(c&&c.k===q[0]&&c.nl)show(c);else{
+    show({});
+    Promise.all([
+      fetch('https://api.quran.com/api/v4/verses/by_key/'+q[0]+'?translations='+TR+'&fields=text_uthmani').then(r=>r.json()),
+      fetch('https://api.quran.com/api/v4/chapters/'+ch+'?language=nl').then(r=>r.json()).catch(()=>null)
+    ]).then(([v,c2])=>{
+      const r={k:q[0],ar:v.verse.text_uthmani||'',nl:strip((v.verse.translations||[])[0]?.text||''),name:c2?.chapter?.name_simple||''};
+      W('iy-ayah',r);show(r);
+    }).catch(()=>{});
+  }
+}
 let days=S('iy-days')||[];
 const drawStreak=()=>{
   const last=[];for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);last.push(kf(x))}
@@ -1014,7 +1036,7 @@ const notify=async()=>{
   if(now.getHours()*60+now.getMinutes()<h*60+m)return;
   if(S('iy-notified')===key)return;W('iy-notified',key);
   const r=await navigator.serviceWorker?.ready.catch(()=>null);
-  const o={body:q[0],icon:'icon-192.png',badge:'icon-192.png',tag:'daily'};
+  const o={body:window.REM.text,icon:'icon-192.png',badge:'icon-192.png',tag:'daily'};
   try{r?r.showNotification('IYAABA daily reminder',o):new Notification('IYAABA daily reminder',o)}catch(e){}
 };
 $('save').addEventListener('click',async()=>{
