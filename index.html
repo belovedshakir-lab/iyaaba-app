@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IYAABA</title>
+<script>try{var m=localStorage.getItem("iy-mode")||"auto";var d=m==="auto"?(matchMedia("(prefers-color-scheme: light)").matches?"day":"night"):m;document.documentElement.dataset.mode=d}catch(e){document.documentElement.dataset.mode="night"}</script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="icon-192.png">
@@ -15,8 +16,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f2efe8;--deep:#161719;--gold:#d4ad5a;--red:#d4ad5a;--soft:#17181a;--line:#2e3034;--mute:#a7a39a}
-:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f2efe8;--deep:#161719;--gold:#d4ad5a;--gtx:#d4ad5a;--red:#d4ad5a;--soft:#17181a;--line:#2e3034;--mute:#a7a39a;--ongold:#0b0b0c;--chip:#2a2b2f;--hero:radial-gradient(120% 90% at 80% 20%,#1f2023,#0b0b0c 70%);--bink:#f2efe8;--bmute:#cfcac0;--bline:#3a3c42;--bchip:#2a2b2f;--card:#1f2023;--cink:#f2efe8;--cmute:#a7a39a;--cline:#34363b;--field:#0b0b0c;--fink:#f2efe8;--fline:#3a3c42;--foot:#000000}
+:root[data-mode=day]{color-scheme:light;--bg:#ffffff;--ink:#10201a;--deep:#0f3d2e;--gold:#d9a520;--gtx:#8a6a0e;--red:#b3322b;--soft:#f2f5f2;--line:#dfe6e1;--mute:#53625b;--ongold:#10201a;--chip:#e6ece8;--hero:#0f3d2e;--bink:#eef3ef;--bmute:#cfe0d7;--bline:#2c5a4a;--bchip:#164b39;--card:#fbf8f0;--cink:#10201a;--cmute:#53625b;--cline:#e4e0d4;--field:#ffffff;--fink:#10201a;--fline:#cfc9b8;--foot:#0a2219}
+
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;margin:0}
@@ -24,7 +26,7 @@ h2{font-size:clamp(28px,5vw,42px)}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}
 a{color:inherit}
 button,input,select{font:inherit;font-size:16px}
-.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:#0b0b0c;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:var(--ongold);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.o{background:transparent;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .note{font-size:13px;color:var(--mute)}
@@ -32,8 +34,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 
 .md{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px}
 .md[hidden]{display:none}
-.mb{background:#1f2023;border:1px solid #34363b;border-radius:24px;padding:24px;width:min(440px,100%);max-height:90vh;overflow:auto;position:relative}
-.mx{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:#2a2b2f;color:#f2efe8;font-size:22px;cursor:pointer}
+.mb{background:var(--card);color:var(--cink);border:1px solid var(--cline);border-radius:24px;padding:24px;width:min(440px,100%);max-height:90vh;overflow:auto;position:relative}
+.mx{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);color:var(--cink);font-size:22px;cursor:pointer}
 .qr{background:#fff;border-radius:16px;padding:14px;width:220px;margin:16px auto;display:block}
 .qr svg{display:block;width:100%;height:auto}
 details.ac{border-top:1px solid var(--line);padding:4px 0}
@@ -43,11 +45,11 @@ details.ac summary::after{content:"+";color:var(--gold);font-size:22px;line-heig
 details.ac[open] summary::after{content:"–"}
 details.ac p{margin:0 0 14px;color:var(--mute)}
 .tb{display:none}
-@media(max-width:760px){.tb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(11,11,12,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:760px){.tb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 96%,transparent);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tb a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;min-height:56px;text-decoration:none;font-size:12px;color:var(--mute)}
 .tb a svg{width:22px;height:22px;stroke:var(--gold)}
 body{padding-bottom:72px}html{scroll-padding-bottom:80px}}
-.tag2{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#2a2b2f;color:var(--gold)}
+.tag2{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--gtx)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -63,37 +65,41 @@ nav .w{display:flex;align-items:center;gap:16px;height:64px}
 .logo span{color:var(--gold)}
 nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
 nav ul a{text-decoration:none;font-weight:500}
-@media(max-width:900px){nav ul{display:none}nav .btn{margin-left:auto}}
+@media(max-width:900px){nav ul{display:none}.mode{margin-left:auto}}
+.mode{min-width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:0 12px;font-weight:600;font-size:14px}
+.mode svg{width:18px;height:18px}
+:root[data-mode=day] .logo img{filter:brightness(.72) saturate(1.3)}
 </style>
 <nav><div class="w">
   <a class="logo" href="#top"><img src="mark.png" alt="" class="mk"><img src="logo.png" alt="Iyaaba Foundation" height="44"></a>
   <ul><li><a href="#wie">Wie zijn wij</a></li><li><a href="#gebed">Gebedstijden</a></li><li><a href="#nieuw">Nieuw in de islam</a></li><li><a href="#kalender">Kalender</a></li><li><a href="#nieuws">Nieuws</a></li><li><a href="#posts">Actueel</a></li><li><a href="#media">Media</a></li><li><a href="#events">Events &amp; cursus</a></li><li><a href="#mijn">Mijn IYAABA</a></li><li><a href="#doneer">Doneer</a></li><li><a href="#contact">Contact</a></li></ul>
+  <button type="button" id="mode" class="mode" aria-label="Dag- of nachtversie"></button>
   <a class="btn" href="#lid">Word lid</a>
 </div></nav>
 
 <style>
-.hero{background:radial-gradient(120% 90% at 80% 20%,#1f2023,#0b0b0c 70%);color:#f2efe8;position:relative;overflow:hidden}
+.hero{background:var(--hero);color:var(--bink);position:relative;overflow:hidden}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;padding-block:56px 72px;align-items:center}
 .hero h1{font-size:clamp(28px,4.4vw,44px)}
 .hlogo{width:min(340px,70%);height:auto;display:block;margin:0 0 22px}
-.hero p.lead{font-size:18px;max-width:34em;margin:18px 0 26px;color:#cfcac0}
-.hero .btn.o{border-color:#f2efe8}
+.hero p.lead{font-size:18px;max-width:34em;margin:18px 0 26px;color:var(--bmute)}
+.hero .btn.o{border-color:var(--bink);color:var(--bink)}
 .pat{position:absolute;inset:auto 0 0 0;height:24px}
 @media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}}
-.card{background:#1f2023;color:#f2efe8;border:1px solid #34363b;border-radius:28px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
-.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:#a7a39a;flex-wrap:wrap}
+.card{background:var(--card);color:var(--cink);border:1px solid var(--cline);border-radius:28px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--cmute);flex-wrap:wrap}
 .card blockquote{font-family:Syne,sans-serif;font-weight:700;font-size:clamp(21px,2.8vw,27px);line-height:1.22;margin:20px 0 10px}
 .card .by{color:#d4ad5a;font-size:14px;font-weight:600}
 .card .act{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.card .btn{background:#d4ad5a;color:#0b0b0c;border-color:#d4ad5a}
-.card .btn.o{background:transparent;color:#d4ad5a}
+.card .btn{background:#d4ad5a;color:var(--ongold);border-color:#d4ad5a}
+.card .btn.o{background:transparent;color:var(--gtx);border-color:var(--gold)}
 .streak{display:flex;gap:6px;margin-top:20px}
-.streak i{flex:1;height:8px;border-radius:4px;background:#34363b}
+.streak i{flex:1;height:8px;border-radius:4px;background:var(--cline)}
 .streak i.on{background:#d4ad5a}
-.rem{margin-top:18px;padding-top:18px;border-top:1px solid #34363b;display:none;gap:10px;align-items:center;flex-wrap:wrap}
+.rem{margin-top:18px;padding-top:18px;border-top:1px solid var(--cline);display:none;gap:10px;align-items:center;flex-wrap:wrap}
 .rem.open{display:flex}
-.rem input,.rem select{min-height:44px;border-radius:12px;border:1px solid #3a3c42;background:#0b0b0c;color:#f2efe8;padding:0 12px}
-.toast{margin-top:12px;font-size:14px;color:#d4ad5a;font-weight:500;min-height:1.2em}
+.rem input,.rem select{min-height:44px;border-radius:12px;border:1px solid var(--fline);background:var(--field);color:var(--fink);padding:0 12px}
+.toast{margin-top:12px;font-size:14px;color:var(--gtx);font-weight:500;min-height:1.2em}
 </style>
 <header class="hero" id="top">
   <div class="w">
@@ -121,8 +127,8 @@ nav ul a{text-decoration:none;font-weight:500}
       </div>
       <div class="toast" id="toast"></div>
       <button class="btn o" id="install" type="button" hidden style="margin-top:12px">Installeer de app</button>
-      <p class="note" id="ioshint" hidden style="color:#a7a39a;margin:10px 0 0">iPhone: tik op Delen en kies Zet op beginscherm.</p>
-      <p class="note" style="color:#8f8b83;margin:6px 0 0">Voorbeeldteksten — de stichting kiest de echte reminders.</p>
+      <p class="note" id="ioshint" hidden style="color:var(--cmute);margin:10px 0 0">iPhone: tik op Delen en kies Zet op beginscherm.</p>
+      <p class="note" style="color:var(--cmute);margin:6px 0 0">Voorbeeldteksten — de stichting kiest de echte reminders.</p>
     </div>
   </div>
   <svg class="pat" viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 0 24 12 12 24 0 12Z" fill="#d4ad5a"/><path d="M12 6 18 12 12 18 6 12Z" fill="#8c6d2c"/></pattern></defs><rect width="240" height="24" fill="url(#p)"/></svg>
@@ -134,7 +140,7 @@ nav ul a{text-decoration:none;font-weight:500}
 .soc b{margin-right:8px}
 .soc a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 6px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500}
 .soc a:hover{border-color:var(--ink)}
-.ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#2a2b2f;color:#d4ad5a;font:700 12px Inter,sans-serif}
+.ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--gtx);font:700 12px Inter,sans-serif}
 .soc .yt .ic{background:#e62117}
 </style>
 <section class="soc" aria-label="Social media">
@@ -154,17 +160,17 @@ nav ul a{text-decoration:none;font-weight:500}
 .gh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .gh p{margin:6px 0 0;color:var(--mute)}
 .next{font-size:clamp(20px,3vw,26px);font-weight:600;margin-top:8px}
-.next b{color:var(--gold)}
+.next b{color:var(--gtx)}
 .pt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 @media(max-width:760px){.pt{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pt div{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px 14px;text-align:center}
 .pt span{display:block;color:var(--mute);font-size:14px}
 .pt b{display:block;font-family:Syne,sans-serif;font-size:clamp(22px,3vw,30px);margin-top:4px}
-.pt .on{background:var(--gold);color:#0b0b0c;border-color:var(--gold)}
-.pt .on span{color:#0b0b0c}
+.pt .on{background:var(--gold);color:var(--ongold);border-color:var(--gold)}
+.pt .on span{color:var(--ongold)}
 .pt .past{opacity:.55}
-.ram{background:linear-gradient(135deg,#2a2b2f,#161719);border:1px solid var(--gold);border-radius:22px;padding:20px;margin-bottom:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.ram h3{grid-column:1/-1;font-size:22px;color:var(--gold)}
+.ram{background:linear-gradient(135deg,var(--chip),var(--soft));border:1px solid var(--gold);border-radius:22px;padding:20px;margin-bottom:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ram h3{grid-column:1/-1;font-size:22px;color:var(--gtx)}
 .ram span{display:block;color:var(--mute);font-size:14px}
 .ram b{display:block;font-family:Syne,sans-serif;font-size:30px}
 .ram small{color:var(--mute)}
@@ -225,7 +231,7 @@ nav ul a{text-decoration:none;font-weight:500}
 @media(max-width:860px){.nm .w{grid-template-columns:minmax(0,1fr)}}
 .steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
-.steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--gold);color:#0b0b0c;display:grid;place-items:center;font-weight:700}
+.steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--ongold);display:grid;place-items:center;font-weight:700}
 .steps b{display:block}.steps span{color:var(--mute);font-size:15px}
 .nm h3{font-size:22px;margin:28px 0 8px}
 .nm .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
@@ -263,18 +269,18 @@ nav ul a{text-decoration:none;font-weight:500}
 .ph{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;font-weight:500}
-.chip[aria-pressed=true]{background:var(--gold);color:#0b0b0c;border-color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--gold);color:var(--ongold);border-color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
 .post{border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
 .post .art{height:140px;position:relative}
-.post .tag{position:absolute;left:14px;top:14px;background:#fff;color:#0b0b0c;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+.post .tag{position:absolute;left:14px;top:14px;background:#fff;color:var(--ongold);font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
 .post .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .post h3{font-size:21px}
 .post p{margin:0;color:var(--mute)}
 .post .f{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;font-size:14px;color:var(--mute)}
 .post .f .sp{margin-right:auto}
 .like,.share{min-height:44px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;padding:0 14px;font-weight:600}
-.like[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0b0b0c}
+.like[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ongold)}
 </style>
 <section class="posts" id="posts">
   <div class="w">
@@ -291,7 +297,7 @@ nav ul a{text-decoration:none;font-weight:500}
 .nw{padding-block:64px;background:var(--soft)}
 .nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
 .ni{display:block;padding:20px 0;border-top:1px solid var(--line)}
-.ni small{color:var(--gold);font-weight:600}
+.ni small{color:var(--gtx);font-weight:600}
 .ni h3{font-size:21px;margin:6px 0}
 .ni p{margin:0;color:var(--mute)}
 .ni em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:8px}
@@ -332,16 +338,16 @@ nav ul a{text-decoration:none;font-weight:500}
   </div>
 </section>
 <style>
-.vid{background:var(--deep);color:#f2efe8;padding-block:64px}
+.vid{background:var(--deep);color:var(--bink);padding-block:64px}
 .vid .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
 @media(max-width:820px){.vid .w{grid-template-columns:minmax(0,1fr)}}
 .player{aspect-ratio:16/9;border-radius:22px;background:linear-gradient(135deg,#d4ad5a,#8c6d2c);display:grid;place-items:center;text-decoration:none;position:relative;overflow:hidden}
-.player .pl{width:80px;height:80px;border-radius:50%;background:#161719;display:grid;place-items:center}
-.player small{position:absolute;left:18px;bottom:14px;color:#0b0b0c;font-weight:600}
-.vid p{color:#cfcac0}
+.player .pl{width:80px;height:80px;border-radius:50%;background:var(--deep);display:grid;place-items:center}
+.player small{position:absolute;left:18px;bottom:14px;color:var(--ongold);font-weight:600}
+.vid p{color:var(--bmute)}
 .vlist{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px}
-.vlist li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #3a3c42;padding-bottom:10px}
-.vlist span{color:#cfcac0;font-size:14px;flex:none}
+.vlist li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--bline);padding-bottom:10px}
+.vlist span{color:var(--bmute);font-size:14px;flex:none}
 </style>
 <section class="vid" id="media">
   <div class="w">
@@ -358,7 +364,7 @@ nav ul a{text-decoration:none;font-weight:500}
         <li>Blik op de Toekomst: 150 jaar afschaffing<span>Terugblik</span></li>
       </ul>
       <a class="btn" href="https://youtube.com/" target="_blank" rel="noopener">Abonneer op het kanaal</a>
-      <p class="note" style="color:#a7a39a">Voorbeeldvideo's bij bestaande events.</p>
+      <p class="note" style="color:var(--bmute)">Voorbeeldvideo's bij bestaande events.</p>
     </div>
   </div>
 </section>
@@ -367,7 +373,7 @@ nav ul a{text-decoration:none;font-weight:500}
 <style>
 .kal{padding-block:64px;background:var(--soft)}
 .hij{font-size:clamp(20px,3vw,26px);font-weight:600;margin:8px 0 22px}
-.hij b{color:var(--gold)}
+.hij b{color:var(--gtx)}
 .krow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
 .krow .d{font-family:Syne,sans-serif;font-size:26px;line-height:1}
 .krow .d small{display:block;font:600 13px Inter,sans-serif;color:var(--mute);margin-top:4px}
@@ -399,7 +405,7 @@ nav ul a{text-decoration:none;font-weight:500}
 .sh:hover{border-color:var(--gold)}
 .ers{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 @media(max-width:600px){.ers{grid-column:2;flex-direction:row;align-items:center;flex-wrap:wrap}}
-.cd{font-weight:600;background:var(--gold);color:#0b0b0c;border-radius:999px;padding:8px 14px;font-size:14px;white-space:nowrap}
+.cd{font-weight:600;background:var(--gold);color:var(--ongold);border-radius:999px;padding:8px 14px;font-size:14px;white-space:nowrap}
 @media(max-width:600px){.erow{grid-template-columns:76px minmax(0,1fr)}.dt{font-size:28px}}
 </style>
 <section class="ev" id="events">
@@ -454,22 +460,22 @@ nav ul a{text-decoration:none;font-weight:500}
   </div>
 </section>
 <style>
-.lid{background:var(--deep);color:#f2efe8;padding-block:72px}
+.lid{background:var(--deep);color:var(--bink);padding-block:72px}
 .lid .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 @media(max-width:860px){.lid .w{grid-template-columns:minmax(0,1fr)}}
-.lid p{color:#cfcac0;max-width:56ch}
+.lid p{color:var(--bmute);max-width:56ch}
 .perks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
 .perks li{display:flex;gap:12px;align-items:flex-start}
 .perks li::before{content:"";flex:none;width:14px;height:14px;margin-top:5px;background:var(--gold);transform:rotate(45deg)}
 .plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:16px}
-.plan{border:2px solid #3a3c42;border-radius:20px;padding:18px;background:transparent;color:inherit;text-align:left;cursor:pointer;min-height:120px}
-.plan[aria-pressed=true]{border-color:var(--gold);background:#2a2b2f}
+.plan{border:2px solid var(--cline);border-radius:20px;padding:18px;background:transparent;color:inherit;text-align:left;cursor:pointer;min-height:120px}
+.plan[aria-pressed=true]{border-color:var(--gold);background:var(--chip)}
 .plan b{display:block;font-family:Syne,sans-serif;font-size:34px;line-height:1;margin:6px 0}
-.plan span{font-size:14px;color:#cfcac0}
-.jf{background:#1f2023;color:#f2efe8;border-radius:24px;padding:24px}
-.jf form input,.jf form select{background:#0b0b0c;color:#f2efe8;border-color:#3a3c42}
+.plan span{font-size:14px;color:var(--cmute)}
+.jf{background:var(--card);color:var(--cink);border-radius:24px;padding:24px}
+.jf form input,.jf form select{background:var(--field);color:var(--fink);border-color:var(--fline)}
 .jf .msg{color:#d4ad5a}
-.jf .btn{background:#d4ad5a;color:#0b0b0c;border-color:#d4ad5a}
+.jf .btn{background:#d4ad5a;color:var(--ongold);border-color:#d4ad5a}
 </style>
 <section class="lid" id="lid">
   <div class="w">
@@ -481,7 +487,7 @@ nav ul a{text-decoration:none;font-weight:500}
         <li>Toegang tot cursussen en de bibliotheek</li>
         <li>De daily reminder en ledennieuws in je inbox</li>
       </ul>
-      <p class="note" style="color:#a7a39a;margin-top:16px">Voorbeeldvoordelen — vul aan met wat jullie leden echt bieden.</p>
+      <p class="note" style="color:var(--bmute);margin-top:16px">Voorbeeldvoordelen — vul aan met wat jullie leden echt bieden.</p>
     </div>
     <div class="jf">
       <div class="plans" id="plans"></div>
@@ -501,8 +507,8 @@ nav ul a{text-decoration:none;font-weight:500}
 .mj{padding-block:64px;background:var(--soft)}
 .mj .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
 @media(max-width:860px){.mj .w{grid-template-columns:minmax(0,1fr)}}
-.pas{border-radius:24px;padding:24px;background:linear-gradient(135deg,#2a2b2f,#0b0b0c);border:1px solid var(--gold);display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:center}
-.pas .k{color:var(--gold);font-weight:600;font-size:14px}
+.pas{border-radius:24px;padding:24px;background:linear-gradient(135deg,var(--chip),var(--bg));border:1px solid var(--gold);display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:center}
+.pas .k{color:var(--gtx);font-weight:600;font-size:14px}
 .pas h3{font-size:24px;margin:6px 0}
 .pas p{margin:0;color:var(--mute);font-size:14px}
 .pas .q{background:#fff;border-radius:12px;padding:8px}
@@ -531,7 +537,7 @@ nav ul a{text-decoration:none;font-weight:500}
 .vw p{max-width:56ch}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .role{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;font-weight:500}
-.role[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0b0b0c}
+.role[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ongold)}
 .vw .lbl{font-weight:600;font-size:15px;margin-top:6px}
 </style>
 <section class="vw" id="vrijwilliger">
@@ -561,16 +567,16 @@ nav ul a{text-decoration:none;font-weight:500}
 @media(max-width:820px){.don .w{grid-template-columns:minmax(0,1fr)}}
 .amt{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .amt button{min-height:48px;min-width:72px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:inherit;font-weight:600;cursor:pointer}
-.amt button[aria-pressed=true]{background:var(--gold);color:#0b0b0c;border-color:var(--gold)}
+.amt button[aria-pressed=true]{background:var(--gold);color:var(--ongold);border-color:var(--gold)}
 .goal{margin:18px 0 6px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
 .gt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.gt span{color:var(--gold);font-weight:600}
-.gbar{height:12px;border-radius:6px;background:#2a2b2f;margin-top:12px;overflow:hidden}
+.gt span{color:var(--gtx);font-weight:600}
+.gbar{height:12px;border-radius:6px;background:var(--chip);margin-top:12px;overflow:hidden}
 .gbar i{display:block;height:100%;width:0;background:var(--gold);border-radius:6px;transition:width .8s}
 .iban{font-weight:600;letter-spacing:.3px}
 form{display:grid;gap:12px}
 form input,form select,form textarea{min-height:48px;border-radius:14px;border:1px solid var(--line);padding:10px 14px;background:var(--bg);color:inherit;font:inherit;font-size:16px}
-.msg{min-height:1.4em;font-weight:600;color:var(--gold)}
+.msg{min-height:1.4em;font-weight:600;color:var(--gtx)}
 :root[data-theme=dark] .msg{color:var(--gold)}
 </style>
 <section class="don" id="doneer">
@@ -619,7 +625,7 @@ form input,form select,form textarea{min-height:48px;border-radius:14px;border:1
   </div>
 </section>
 <style>
-footer{background:#000000;color:#cfcac0;padding-block:36px;font-size:14px}
+footer{background:var(--foot);color:#cfcac0;padding-block:36px;font-size:14px}
 footer .w{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 footer .logo{color:#fff}
 </style>
@@ -710,7 +716,7 @@ const drawEv=()=>{
   $('elist').innerHTML=E.filter(e=>e.at>now).map(e=>{
     const ms=e.at-now,dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5);
     const open=e.v.reduce((n,[r,c,f],i)=>n+Math.max(0,c-f-(V[e.id+'|'+i]?1:0)),0);
-    const vol='<details class="ac" style="margin-top:10px"><summary>Vrijwilligers nodig · '+open+' plekken open</summary>'+e.v.map(([r,c,f],i)=>{const me=!!V[e.id+'|'+i],tk=f+(me?1:0);return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0"><span>'+esc(r)+' <span class="note">'+tk+'/'+c+'</span></span><button type="button" class="sh vt" data-k="'+e.id+'|'+i+'" style="background:'+(me?'var(--gold)':'transparent')+';color:'+(me?'#0b0b0c':'inherit')+';cursor:pointer"'+(tk>=c&&!me?' disabled':'')+'>'+(me?'Ingeschreven ✓':tk>=c?'Vol':'Ik help')+'</button></div>'}).join('')+'</details>';
+    const vol='<details class="ac" style="margin-top:10px"><summary>Vrijwilligers nodig · '+open+' plekken open</summary>'+e.v.map(([r,c,f],i)=>{const me=!!V[e.id+'|'+i],tk=f+(me?1:0);return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0"><span>'+esc(r)+' <span class="note">'+tk+'/'+c+'</span></span><button type="button" class="sh vt" data-k="'+e.id+'|'+i+'" style="background:'+(me?'var(--gold)':'transparent')+';color:'+(me?'var(--ongold)':'inherit')+';cursor:pointer"'+(tk>=c&&!me?' disabled':'')+'>'+(me?'Ingeschreven ✓':tk>=c?'Vol':'Ik help')+'</button></div>'}).join('')+'</details>';
     return '<div class="erow"><div class="dt">'+e.at.getDate()+'<small>'+e.at.toLocaleDateString('nl-NL',{month:'short',year:'numeric'})+'</small></div><div><h3>'+esc(e.t)+'</h3><p>'+esc(e.x)+'</p>'+vol+'</div><div class="ers"><span class="cd">Nog '+dd+'d '+hh+'u</span><button type="button" class="btn rs" data-id="'+e.id+'" style="min-height:44px">'+(R[e.id]?'Mijn ticket':'Aanmelden')+'</button><a class="sh" target="_blank" rel="noopener" href="'+esc(wa(e.t+' · '+fmtD(e.at)+'\n'+e.x+'\n\nMeer info: https://www.iyaaba.com/#events'))+'">Deel in WhatsApp</a></div></div>'
   }).join('');
 };
@@ -778,7 +784,7 @@ const formM=(title,intro,fields,btn,onSub)=>{
   openM('<h3 style="font-size:24px;margin-bottom:8px">'+title+'</h3><p class="note" style="margin:0 0 14px">'+intro+'</p><form id="mf" style="display:grid;gap:12px">'+fields+'<button class="btn" type="submit">'+btn+'</button></form>');
   $('mf').addEventListener('submit',ev=>{ev.preventDefault();onSub(new FormData($('mf')))});
 };
-const inp='style="min-height:48px;border-radius:14px;border:1px solid #3a3c42;background:#0b0b0c;color:#f2efe8;padding:10px 14px;font:inherit;font-size:16px"';
+const inp='style="min-height:48px;border-radius:14px;border:1px solid var(--fline);background:var(--field);color:var(--fink);padding:10px 14px;font:inherit;font-size:16px"';
 
 // ---- Aanmelden events + ticket ----
 const ticket=(e,r)=>openM('<p class="tag2">Ticket</p><h3 style="font-size:24px;margin:10px 0 4px">'+esc(e.t)+'</h3><p class="note" style="margin:0">'+esc(fmtD(e.at))+'</p><div class="qr">'+qrSvg('IYAABA|'+e.id+'|'+r.code)+'</div><p style="text-align:center;margin:0"><b>'+esc(r.name)+'</b> · '+r.n+' '+(r.n>1?'personen':'persoon')+'</p><p class="note" style="text-align:center">Code '+esc(r.code)+' · laat dit zien bij de ingang</p><button class="btn o" type="button" id="cxl" style="width:100%;margin-top:8px">Afmelden</button>');
@@ -883,6 +889,19 @@ $('bchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
 const G={raised:1240,goal:3000};
 $('gtxt').textContent='€ '+G.raised.toLocaleString('nl-NL')+' van € '+G.goal.toLocaleString('nl-NL');
 requestAnimationFrame(()=>{$('gfill').style.width=Math.min(100,G.raised/G.goal*100)+'%'});
+
+
+// ---- Dag / nacht ----
+const MODES=['auto','day','night'],ML={auto:'Auto',day:'Dag',night:'Nacht'};
+const ICO={day:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',night:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'};
+const mq=matchMedia('(prefers-color-scheme: light)');
+const applyMode=()=>{const m=S('iy-mode-v')||'auto',d=m==='auto'?(mq.matches?'day':'night'):m;document.documentElement.dataset.mode=d;
+  try{localStorage.setItem('iy-mode',m)}catch(e){}
+  document.querySelectorAll('meta[name=theme-color]').forEach(x=>x.content=d==='day'?'#0f3d2e':'#0b0b0c');
+  $('mode').innerHTML=ICO[d]+'<span>'+ML[m]+'</span>';$('mode').title='Weergave: '+ML[m]};
+applyMode();
+mq.addEventListener?.('change',applyMode);
+$('mode').addEventListener('click',()=>{const m=S('iy-mode-v')||'auto';W('iy-mode-v',MODES[(MODES.indexOf(m)+1)%3]);applyMode()});
 
 // ---- Sociaal & cultureel nieuws ----
 let NEWS=[],ncur='Alles';
