@@ -592,7 +592,7 @@ form input,form select,form textarea{min-height:48px;border-radius:14px;border:1
       <p>Met jouw steun organiseren we lezingen, iftars, herdenkingen en begeleiding voor bekeerlingen.</p>
       <div class="goal"><div class="gt"><b>Iftarfonds 2027</b><span id="gtxt"></span></div><div class="gbar"><i id="gfill"></i></div><p class="note" style="margin:6px 0 0">Voorbeeldbedragen.</p></div>
       <div class="amt" id="amt"></div>
-      <a class="btn" id="give" href="https://bunq.me/" target="_blank" rel="noopener">Doneer via bunq</a>
+      <a class="btn" id="give" href="https://bunq.me/StichtingIyaaba" target="_blank" rel="noopener">Doneer via bunq</a>
       <p class="note">Of maak over naar <span class="iban">NL92 BUNQ 2099 2235 21</span> t.n.v. Stichting IYAABA.</p>
     </div>
     <div id="contact">
@@ -731,7 +731,7 @@ const drawEv=()=>{
 setInterval(drawEv,60000);
 
 const A=[5,10,25,50];let pick=10;
-const drawAmt=()=>{$('amt').innerHTML=A.map(a=>'<button data-a="'+a+'" aria-pressed="'+(a===pick)+'">€ '+a+'</button>').join('');$('give').textContent='Doneer € '+pick+' via bunq'};
+const drawAmt=()=>{$('amt').innerHTML=A.map(a=>'<button data-a="'+a+'" aria-pressed="'+(a===pick)+'">€ '+a+'</button>').join('');$('give').textContent='Doneer € '+pick+' via bunq';$('give').href='https://bunq.me/StichtingIyaaba/'+pick};
 drawAmt();
 $('amt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=+b.dataset.a;drawAmt()});
 
