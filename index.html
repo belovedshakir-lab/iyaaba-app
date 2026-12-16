@@ -342,7 +342,7 @@ nav .btn{white-space:nowrap;flex:none}
 <section class="erf" id="erfgoed">
   <div class="w">
     <div class="ph" style="margin-bottom:0">
-      <div><h2>Onze geschiedenis</h2><p class="note">Van West-Afrika naar Rotterdam. Swipe door de tijdlijn.</p></div>
+      <div><h2>Onze geschiedenis</h2><p class="note">Van West-Afrika, via de Amerika’s en de Caraïben, naar Rotterdam. Swipe door de tijdlijn.</p></div>
       <div class="tln"><button type="button" id="tlp" aria-label="Vorige">‹</button><button type="button" id="tln" aria-label="Volgende">›</button></div>
     </div>
     <div class="tl" id="tl"></div>
@@ -889,7 +889,17 @@ const TL=[
 ['1324','De hadj van Mansa Musa','De heerser van het Mali-rijk reist naar Mekka. Zijn tocht maakt West-Afrika bekend als een rijk centrum van de islam.'],
 ['1400–1600','Timboektoe, stad van kennis','Geleerden en studenten komen samen bij moskeeën als Sankore. Duizenden handschriften over geloof, recht en wetenschap blijven bewaard.'],
 ['1500–1800','Over de oceaan','Onder de tot slaaf gemaakte Afrikanen die naar de Amerika\'s en de Caraïben worden verscheept, zijn ook veel moslims. Sommigen houden hun gebed en kennis van het Arabisch vast.'],
+['1731–1734','Ayuba Suleiman Diallo','Een geleerde uit Senegambia wordt tot slaaf gemaakt in Maryland, Noord-Amerika. Hij schrijft een brief in het Arabisch, wordt vrijgekocht en keert terug naar Afrika.'],
+['1763','Opstand in Berbice','In de Nederlandse kolonie Berbice, in het huidige Guyana, komen tot slaaf gemaakten onder leiding van Coffy in opstand. Ze houden de kolonie bijna een jaar in handen.'],
+['1791','Begin van de Haïtiaanse Revolutie','Tot slaaf gemaakte Afrikanen in de Franse kolonie Saint-Domingue komen in opstand. In 1804 wordt Haïti de eerste vrije zwarte republiek.'],
+['1795','Tula op Curaçao','Op 17 augustus leidt Tula een grote opstand tegen de slavernij op Curaçao. Dia di Lucha pa Libertat herinnert hieraan.'],
+['1804–1838','Jonas Mohammed Bath in Trinidad','Na zijn vrijheid leidt hij de Mandingo-moslims in Port of Spain. Samen kopen zij andere moslims vrij en vragen zij de Britse regering om terugkeer naar Afrika.'],
+['1828','Abd al-Rahman Ibrahima vrij','Een prins en geleerde uit Futa Jallon wordt na veertig jaar slavernij in Mississippi vrijgelaten en vertrekt naar Liberia.'],
 ['1831','Omar ibn Said schrijft zijn verhaal','In Noord-Amerika schrijft deze tot slaaf gemaakte geleerde uit West-Afrika zijn levensverhaal in het Arabisch.'],
+['1834','Abu Bakr al-Siddiq in Jamaica','Een geleerde uit Timboektoe schrijft na dertig jaar slavernij in Jamaica zijn levensverhaal in het Arabisch.'],
+['1835','De opstand van de Malês','In de laatste dagen van de Ramadan komen Afrikaanse moslims in Salvador da Bahia, Brazilië, in opstand. Het is de grootste stedelijke opstand van tot slaaf gemaakten in de Amerika\'s.'],
+['1838','Muhammad Kaba Saghanughu','Ter ere van de volledige afschaffing van de slavernij in Brits-Indië schrijft deze negentigjarige moslim in Jamaica een toespraak in Arabisch schrift.'],
+['Rond 1840','Bilali Muhammad op Sapelo Island','Een imam op een eiland voor de kust van Georgia, Noord-Amerika, schrijft een Arabisch handschrift over gebed en reiniging, het Bilali-document.'],
 ['1863','Afschaffing in Suriname en de Antillen','Op 1 juli wordt de slavernij officieel afgeschaft. Pas in 1873 eindigt het staatstoezicht. Keti Koti herinnert hieraan.'],
 ['1873 en 1890','Nieuwe moslimgemeenschappen in Suriname','Contractarbeiders uit Brits-Indië en later uit Java komen naar Suriname. Met hen groeit de islam daar opnieuw.'],
 ['1975','Srefidensi','Suriname wordt op 25 november onafhankelijk. Veel Surinamers vestigen zich in Nederland, ook in Rotterdam.'],
@@ -935,18 +945,26 @@ $('rprev').addEventListener('click',()=>{ramPrev=!ramPrev;$('rprev').textContent
 
 // ---- Bibliotheek ----
 const BK=[
-['Servants of Allah','Sylviane A. Diouf','Boek','Over Afrikaanse moslims die tot slaaf werden gemaakt in de Amerika\'s.'],
-['De islam in West-Afrika','Lezing IYAABA, september 2025','Lezing','Opname en aantekeningen van onze lezing in Centrum de Midden.'],
-['The Autobiography of Malcolm X','Malcolm X en Alex Haley','Boek','Het levensverhaal van een van de bekendste Afro-Amerikaanse moslims.'],
-['Omar ibn Said: handschrift uit 1831','Library of Congress','Bron','Het Arabische levensverhaal van een tot slaaf gemaakte geleerde.'],
-['Keti Koti: herdenken en vieren','IYAABA','Artikel','Waarom 30 juni en 1 juli ook voor moslims betekenis hebben.'],
-['Eerste stappen als nieuwe moslim','IYAABA','Gids','Wudu, gebed en de basis, stap voor stap uitgelegd.']
+['Servants of Allah: African Muslims Enslaved in the Americas','Sylviane A. Diouf','Boek','Over Afrikaanse moslims die tot slaaf werden gemaakt in Noord-, Zuid- en Midden-Amerika en het Caribisch gebied.',''],
+['Black Crescent: The Experience and Legacy of African Muslims in the Americas','Michael A. Gomez','Boek','Breed overzicht van Afrikaanse moslims in de Amerika\'s, van de slavernij tot de twintigste eeuw.',''],
+['Slave Rebellion in Brazil: The Muslim Uprising of 1835 in Bahia','João José Reis','Boek','Het standaardwerk over de opstand van de Malês in Salvador da Bahia.',''],
+['African Muslims in Antebellum America','Allan D. Austin','Boek','Levensverhalen en documenten van Afrikaanse moslims in Noord-Amerika vóór de Burgeroorlog.',''],
+['Prince Among Slaves','Terry Alford','Boek','Het leven van Abd al-Rahman Ibrahima, van prins in Futa Jallon tot slaaf in Mississippi.',''],
+['De opstand van de Malês: Brazilië, 1835','Smithsonian Folklife','Artikel','Korte, toegankelijke uitleg over de opstand van Afrikaanse moslims in Bahia.','https://festival.si.edu/blog/male-rebellion-african-muslim-brazilian-uprising'],
+['The Sherife of Timbuctoo (1834)','Abu Bakr al-Siddiq','Bron','Het levensverhaal dat Abu Bakr al-Siddiq in Jamaica schreef, gratis online te lezen.','https://ecda.northeastern.edu/item/neu:m04150575/'],
+['Muhammad Kabā Saghanughu\'s Arabic Address on the Occasion of Emancipation in Jamaica','Elizabeth A. Dolan en Ahmed Idrissi Alami','Artikel','Over de toespraak die Muhammad Kaba Saghanughu in 1838 in Jamaica schreef.','https://muse.jhu.edu/article/723128'],
+['Jonas Mohammed Bath and the Free Mandingos in Trinidad','Carl Campbell','Artikel','Over de moslimgemeenschap in Trinidad en haar verzoeken om terug te keren naar Afrika.',''],
+['Omar ibn Said: handschrift uit 1831','Library of Congress','Bron','Het Arabische levensverhaal van een tot slaaf gemaakte geleerde, gratis online te bekijken.','https://www.loc.gov/collections/omar-ibn-said-collection/'],
+['The Autobiography of Malcolm X','Malcolm X en Alex Haley','Boek','Het levensverhaal van een van de bekendste Afro-Amerikaanse moslims.',''],
+['De islam in West-Afrika','Lezing IYAABA, september 2025','Lezing','Opname en aantekeningen van onze lezing in Centrum de Midden.',''],
+['Keti Koti: herdenken en vieren','IYAABA','Artikel','Waarom 30 juni en 1 juli ook voor moslims betekenis hebben.',''],
+['Eerste stappen als nieuwe moslim','IYAABA','Gids','Wudu, gebed en de basis, stap voor stap uitgelegd.','']
 ];
 let bcat='Alles';
 const drawBk=()=>{const q=$('bq').value.trim().toLowerCase(),cs=['Alles',...new Set(BK.map(b=>b[2]))];
   $('bchips').innerHTML=cs.map(c=>'<button class="chip" data-c="'+c+'" aria-pressed="'+(c===bcat)+'">'+c+'</button>').join('');
   const L=BK.filter(b=>(bcat==='Alles'||b[2]===bcat)&&(!q||b.join(' ').toLowerCase().includes(q)));
-  $('blist').innerHTML=L.map(b=>'<div class="bk"><span class="tag2" style="align-self:flex-start">'+b[2]+'</span><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p><p>'+esc(b[3])+'</p></div>').join('')||'<p class="note">Niets gevonden.</p>'};
+  $('blist').innerHTML=L.map(b=>'<div class="bk"><span class="tag2" style="align-self:flex-start">'+b[2]+'</span><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p><p>'+esc(b[3])+'</p>'+(b[4]?'<p><a href="'+esc(b[4])+'" target="_blank" rel="noopener">Lees of bekijk online</a></p>':'')+'</div>').join('')||'<p class="note">Niets gevonden.</p>'};
 drawBk();$('bq').addEventListener('input',drawBk);
 $('bchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;bcat=b.dataset.c;drawBk()});
 
