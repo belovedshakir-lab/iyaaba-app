@@ -52,6 +52,33 @@ body{padding-bottom:72px}html{scroll-padding-bottom:80px}}
 .tag2{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--gtx)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+/* Madras-accenten uit het IYAABA-embleem */
+:root{--ring:#c8902a;--plaid:
+repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.18) 3px 4px,transparent 4px 7px),
+repeating-linear-gradient(90deg,
+#d8232a 0 18px,#ffffff 18px 20px,#d8232a 20px 26px,
+#f4b91a 26px 34px,#d8232a 34px 36px,#f4b91a 36px 40px,
+#1b3ea8 40px 58px,#ffffff 58px 60px,#1b3ea8 60px 64px,
+#3cc3da 64px 76px,#ffffff 76px 78px,#3cc3da 78px 82px,
+#e9707a 82px 90px,#d8232a 90px 104px,#1b3ea8 104px 108px,#d8232a 108px 120px)}
+.plaid{background:var(--plaid);box-shadow:0 -1px 0 var(--ring),0 1px 0 var(--ring)}
+nav{border-bottom:0}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:4px;background:var(--plaid);box-shadow:0 -1px 0 var(--ring),0 1px 0 var(--ring);pointer-events:none}
+nav ul{top:calc(100% + 5px);border-bottom:1px solid var(--ring)}
+.hero .pat{height:6px;bottom:0;background:var(--plaid);box-shadow:0 -1px 0 var(--ring)}
+section h2::after{content:"";display:block;width:44px;height:4px;margin-top:12px;border-radius:2px;background:var(--plaid);background-size:60px 100%;box-shadow:0 0 0 1px color-mix(in srgb,var(--ring) 70%,transparent)}
+.card,.pas,.jf{position:relative;overflow:hidden}
+.card::before,.pas::before,.jf::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--plaid);box-shadow:0 1px 0 var(--ring)}
+.pas{border-color:var(--ring)}
+.tl article:nth-child(4n+1)::before{background:#d8232a}
+.tl article:nth-child(4n+2)::before{background:#f4b91a}
+.tl article:nth-child(4n+3)::before{background:#1b3ea8}
+.tl article:nth-child(4n+4)::before{background:#3cc3da}
+.tl article::before{box-shadow:0 0 0 1px var(--ring)}
+footer{position:relative;padding-top:42px}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--plaid);box-shadow:0 1px 0 var(--ring)}
+</style>
 </head>
 <body>
 
@@ -161,7 +188,7 @@ details.more[open]~*{}
       <p class="note" id="srcnote" style="color:var(--cmute);margin:6px 0 0"></p>
     </div>
   </div>
-  <svg class="pat" viewBox="0 0 240 24" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 0 24 12 12 24 0 12Z" fill="#1a8fe3"/><path d="M12 6 18 12 12 18 6 12Z" fill="#0b5a9a"/></pattern></defs><rect width="240" height="24" fill="url(#p)"/></svg>
+  <div class="pat" aria-hidden="true"></div>
 </header>
 
 <style>
