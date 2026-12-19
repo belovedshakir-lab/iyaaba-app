@@ -2,7 +2,7 @@
 
 Testversie van de webapp van Stichting IYAABA.
 
-Live: https://belovedshakir-lab.github.io/iyaaba-app/
+Live: https://www.iyaaba.com/
 
 ## Ledensysteem
 
